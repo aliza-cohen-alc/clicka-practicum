@@ -1,7 +1,7 @@
 // ייבוא Router מתוך express לצורך יצירת נתיבים (Routes)
 import { Router } from "express";
 // ייבוא ה-ExpenseController שמכיל את פעולות ניהול ההוצאות
-import { ExpenseController } from "../controllers/expense.controller";
+import { ExpenseController, getCashboxSummaryHandler } from "../controllers/expense.controller";
 // יצירת מופע (אובייקט) של ExpenseController לצורך שימוש בפונקציות שבו
 const expenseController = new ExpenseController();
 // יצירת מופע Router חדש - דרכו נגדיר את כל נתיבי ה-expenses
@@ -16,6 +16,7 @@ expenseRouter.delete("/:id",expenseController.deleteExpense.bind(expenseControll
 expenseRouter.get('/by-page', expenseController.getExpensesByPage.bind(expenseController));
 expenseRouter.get('/filter', expenseController.getExpensesByFilter.bind(expenseController));
 expenseRouter.get('/petty-cash', expenseController.getPettyCashExpenses.bind(expenseController));
+expenseRouter.get("/cashbox-summary", getCashboxSummaryHandler);
 
 
 // ייצוא ה-router לשימוש ב-app הראשי (main app)

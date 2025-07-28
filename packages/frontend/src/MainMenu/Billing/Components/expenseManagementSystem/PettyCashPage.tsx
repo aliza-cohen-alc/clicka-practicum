@@ -17,6 +17,7 @@ const PettyCashPage = () => {
     try {
       const response = await axiosInstance.get('/expenses/petty-cash');
       const allExpenses: Expense[] = response.data || [];
+      console.log('Expenses from API:', allExpenses);  // הוסף את השורה הזו
       const pettyOnly = allExpenses.filter(exp => exp.category === ExpenseCategory.PETTY_CASH);
       setExpenses(pettyOnly);
     } catch (err: any) {
@@ -44,6 +45,11 @@ const PettyCashPage = () => {
       accessor: 'id' as keyof Expense,
     },
     {
+      header: 'סוג',
+      accessor: 'is_income' as keyof Expense,
+      render: (value: boolean) => value ? 'הכנסה' : 'הוצאה',
+    },
+    {
       header: 'סכום',
       accessor: 'amount' as keyof Expense,
       render: (value: number) => `${value} ₪`,
@@ -54,14 +60,21 @@ const PettyCashPage = () => {
       render: (value: string) => new Date(value).toLocaleDateString(),
     },
     {
+      header: 'נרכש מ...',
+      accessor: 'store_or_vendor' as keyof Expense,
+      render: (value: string) => value || '-',
+    },
+    {
+      header: 'מי רכש',
+      accessor: 'purchased_by' as keyof Expense,
+      render: (value: string) => value || '-',
+    },
+    {
       header: 'הערות',
       accessor: 'notes' as keyof Expense,
       render: (value: string) => value || '-',
     },
-    {
-      header: 'סטטוס',
-      accessor: 'status' as keyof Expense,
-    },
+
   ];
 
   if (loading) return <p>🔄 טוען נתונים...</p>;

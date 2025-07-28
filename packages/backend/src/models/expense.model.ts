@@ -1,4 +1,5 @@
-import type{ DateISO, Expense, ExpenseCategory, ExpensePaymentMethod, ExpenseStatus, FileReference, ID } from "shared-types";
+import type { DateISO, Expense, ExpenseCategory, ExpensePaymentMethod, ExpenseStatus, FileReference, ID } from "shared-types";
+
 export class ExpenseModel implements Expense {
   id: ID;
   vendor_id: ID;
@@ -21,6 +22,24 @@ export class ExpenseModel implements Expense {
   approvedAt?: DateISO;
   createdAt: DateISO;
   updatedAt: DateISO;
+
+  is_income: boolean;
+  sourceType: 'vendor' | 'store';
+  purchaserName: string;
+
+  vendorId: string = '';
+  vendorName: string = '';
+  dueDate?: string;
+  paidDate?: string;
+  paymentMethod?: ExpensePaymentMethod;
+  invoiceNumber?: string;
+  invoiceFile?: FileReference;
+  receiptFile?: FileReference;
+  success: any;
+  approvedBy?: ID;
+  storeOrVendor?: string;
+  purchasedBy?: string;
+
   constructor(
     id: ID,
     vendor_id: ID,
@@ -42,7 +61,10 @@ export class ExpenseModel implements Expense {
     approved_by: ID | undefined,
     approvedAt: DateISO | undefined,
     createdAt: DateISO,
-    updatedAt: DateISO
+    updatedAt: DateISO,
+    is_income: boolean,
+    sourceType: 'vendor' | 'store',
+    purchaserName: string
   ) {
     this.id = id;
     this.vendor_id = vendor_id;
@@ -65,44 +87,43 @@ export class ExpenseModel implements Expense {
     this.approvedAt = approvedAt;
     this.createdAt = createdAt;
     this.updatedAt = updatedAt;
+    this.is_income = is_income;
+    this.sourceType = sourceType;
+    this.purchaserName = purchaserName;
     this.vendorId = vendor_id;
     this.vendorName = vendor_name;
   }
-  vendorId: string;
-  vendorName: string;
-  dueDate?: string | undefined;
-  paidDate?: string | undefined;
-  paymentMethod?: ExpensePaymentMethod | undefined;
-  invoiceNumber?: string | undefined;
-  invoiceFile?: FileReference | undefined;
-  receiptFile?: FileReference | undefined;
-  success: any;
+
   toDatabaseFormat() {
-return {
-id: this.id,
-vendor_id: this.vendor_id,
-vendor_name: this.vendor_name,
-category: this.category,
-description: this.description,
-amount: this.amount,
-tax: this.tax,
-date: this.date,
-due_date: this.due_date,
-paid_date: this.paid_date,
-status: this.status,
-payment_method: this.payment_method,
-reference: this.reference,
-invoice_number: this.invoice_number,
-invoice_file: this.invoice_file,
-receipt_file: this.receipt_file,
-notes: this.notes,
-approved_by: this.approved_by,
-approved_at: this.approvedAt,
-created_at: this.createdAt,
-updated_at: this.updatedAt,
-};
-}
-static fromDatabaseFormat(dbData: any): ExpenseModel {
+    return {
+      id: this.id,
+      vendor_id: this.vendor_id,
+      vendor_name: this.vendor_name,
+      category: this.category,
+      description: this.description,
+      amount: this.amount,
+      tax: this.tax,
+      date: this.date,
+      due_date: this.due_date,
+      paid_date: this.paid_date,
+      status: this.status,
+      payment_method: this.payment_method,
+      reference: this.reference,
+      invoice_number: this.invoice_number,
+      invoice_file: this.invoice_file,
+      receipt_file: this.receipt_file,
+      notes: this.notes,
+      approved_by: this.approved_by,
+      approved_at: this.approvedAt,
+      created_at: this.createdAt,
+      updated_at: this.updatedAt,
+      is_income: this.is_income,
+      source_type: this.sourceType,
+      purchaser_name: this.purchaserName
+    };
+  }
+
+  static fromDatabaseFormat(dbData: any): ExpenseModel {
     return new ExpenseModel(
       dbData.id,
       dbData.vendor_id,
@@ -125,11 +146,13 @@ static fromDatabaseFormat(dbData: any): ExpenseModel {
       dbData.approved_at,
       dbData.created_at,
       dbData.updated_at,
+      dbData.is_income,
+      dbData.source_type,
+      dbData.purchaser_name
     );
   }
 
   static fromDatabaseFormatArray(dbDataArray: any[]): ExpenseModel[] {
     return dbDataArray.map(dbData => ExpenseModel.fromDatabaseFormat(dbData));
   }
-
 }

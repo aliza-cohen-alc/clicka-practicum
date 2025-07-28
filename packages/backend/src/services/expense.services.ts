@@ -1,20 +1,29 @@
-
 import { createClient } from '@supabase/supabase-js';
 import dotenv from 'dotenv';
-import type { CreateExpenseRequest, UpdateExpenseRequest, GetExpensesRequest, MarkExpenseAsPaidRequest, Expense } from 'shared-types';
+import type {
+  CreateExpenseRequest,
+  UpdateExpenseRequest,
+  GetExpensesRequest,
+  MarkExpenseAsPaidRequest,
+  Expense,
+} from 'shared-types';
 import { ExpenseModel } from '../models/expense.model';
 import { baseService } from './baseService';
+
 dotenv.config();
+
 const supabase = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_KEY!);
+
 export class ExpenseService extends baseService<ExpenseModel> {
   constructor() {
     super('expense');
   }
+
   async createExpense(expenseData: CreateExpenseRequest) {
     try {
       const { data, error } = await supabase
         .from('expense')
-        .insert([expenseData])
+        .insert([{ ...expenseData }])
         .select()
         .single();
       if (error) {
@@ -28,13 +37,8 @@ export class ExpenseService extends baseService<ExpenseModel> {
     }
   }
 
-  getExpensesByPage = async (filters: {
-    page?: number;
-    limit?: number;
-  }): Promise<Expense[]> => {
+  getExpensesByPage = async (filters: { page?: number; limit?: number }): Promise<Expense[]> => {
     console.log("Service getExpensesByPage called with:", filters);
-
-    const { page, limit } = filters;
 
     const pageNum = Number(filters.page);
     const limitNum = Number(filters.limit);
@@ -52,25 +56,17 @@ export class ExpenseService extends baseService<ExpenseModel> {
       .order("id", { ascending: false })
       .range(from, to);
 
-    console.log("Supabase data:", data);
-    console.log("Supabase error:", error);
-
     if (error) {
       console.error("❌ Supabase error:", error.message || error);
-      return Promise.reject(
-        new Error(`Supabase error: ${error.message || JSON.stringify(error)}`)
-      );
+      return Promise.reject(new Error(`Supabase error: ${error.message || JSON.stringify(error)}`));
     }
 
-    const leads = data || [];
-    return ExpenseModel.fromDatabaseFormatArray(leads)
+    return ExpenseModel.fromDatabaseFormatArray(data || []);
   };
 
   async getExpenses1() {
     try {
-      const { data, error } = await supabase
-        .from('expense')
-        .select('*');
+      const { data, error } = await supabase.from('expense').select('*');
       if (error) {
         console.error('Error fetching expenses:', error);
         return null;
@@ -81,25 +77,18 @@ export class ExpenseService extends baseService<ExpenseModel> {
       return null;
     }
   }
+
   async getExpenses(filters: GetExpensesRequest) {
     try {
       let query = supabase.from('expense').select('*');
-      console.log("Using filters:", {
-        vendorId: filters.vendorId,
-        category: filters.category,
-        status: filters.status,
-        dateFrom: filters.dateFrom,
-        dateTo: filters.dateTo,
-        sortBy: filters.sortBy,
-        sortDirection: filters.sortDirection
-      });
+
       if (filters.vendorId) {
         query = query.eq('vendor_id', filters.vendorId);
       }
-      if (filters.category && filters.category.length > 0) {
+      if (filters.category?.length) {
         query = query.in('category', filters.category);
       }
-      if (filters.status && filters.status.length > 0) {
+      if (filters.status?.length) {
         query = query.in('status', filters.status);
       }
       if (filters.dateFrom) {
@@ -111,6 +100,7 @@ export class ExpenseService extends baseService<ExpenseModel> {
       if (filters.sortBy) {
         query = query.order(filters.sortBy, { ascending: filters.sortDirection !== 'desc' });
       }
+
       const { data, error } = await query;
       if (error) {
         console.error('Error fetching expenses with filters:', error);
@@ -122,6 +112,7 @@ export class ExpenseService extends baseService<ExpenseModel> {
       return null;
     }
   }
+
   async getExpenseById(id: string) {
     try {
       const { data, error } = await supabase
@@ -139,11 +130,12 @@ export class ExpenseService extends baseService<ExpenseModel> {
       return null;
     }
   }
+
   async updateExpense(id: string, updateData: UpdateExpenseRequest) {
     try {
       const { data, error } = await supabase
         .from('expense')
-        .update(updateData)
+        .update({ ...updateData })
         .eq('id', id)
         .select()
         .single();
@@ -157,6 +149,7 @@ export class ExpenseService extends baseService<ExpenseModel> {
       return null;
     }
   }
+
   async markExpenseAsPaid(id: string, paidData: MarkExpenseAsPaidRequest) {
     try {
       const { data, error } = await supabase
@@ -181,12 +174,10 @@ export class ExpenseService extends baseService<ExpenseModel> {
       return null;
     }
   }
+
   async deleteExpense(id: string) {
     try {
-      const { error } = await supabase
-        .from('expense')
-        .delete()
-        .eq('id', id);
+      const { error } = await supabase.from('expense').delete().eq('id', id);
       if (error) {
         console.error('Error deleting expense:', error);
         return false;
@@ -198,24 +189,45 @@ export class ExpenseService extends baseService<ExpenseModel> {
     }
   }
 
-
-async getPettyCashExpenses() {
-  try {
-    const { data, error } = await supabase
-      .from('expense')
-      .select('*')
-      .eq('category', 'PETTY_CASH'); // משתמש בערך מתוך ה-enum
-
-    if (error) {
-      console.error('Error fetching petty cash expenses:', error);
+  async getPettyCashExpenses() {
+    try {
+      const { data, error } = await supabase
+        .from('expense')
+        .select('*')
+        .eq('category', 'PETTY_CASH');
+      if (error) {
+        console.error('Error fetching petty cash expenses:', error);
+        return null;
+      }
+      return data;
+    } catch (err) {
+      console.error('Unexpected error in getPettyCashExpenses:', err);
       return null;
     }
-
-    return data;
-  } catch (err) {
-    console.error('Unexpected error in getPettyCashExpenses:', err);
-    return null;
   }
 }
 
+export async function getCashboxSummary() {
+  const { data, error } = await supabase.from('expense').select('amount, is_income');
+  if (error) {
+    console.error('❌ שגיאה בקבלת סיכום קופה:', error);
+    throw new Error('שגיאה בקבלת סיכום קופה');
+  }
+
+  let totalIncome = 0;
+  let totalExpense = 0;
+
+  data?.forEach((item) => {
+    if (item.is_income) {
+      totalIncome += item.amount;
+    } else {
+      totalExpense += item.amount;
+    }
+  });
+
+  return {
+    totalIncome,
+    totalExpense,
+    balance: totalIncome - totalExpense,
+  };
 }

@@ -1,5 +1,6 @@
 // expense-types.d.ts
 import { ID, DateISO, FileReference, ApiResponse, PaginatedResponse } from './core';
+
 // Expense category enum
 export enum ExpenseCategory {
   RENT = 'RENT',
@@ -67,6 +68,12 @@ export interface Expense {
   category: ExpenseCategory;
   description: string;
   amount: number;
+
+  // השדות החדשים שהוספת:
+  is_income: boolean; // האם זו הכנסה או הוצאה
+  store_or_vendor?: string; // חנות או ספק
+  purchased_by?: string; // מי ביצע את הקנייה
+
   tax?: number;
   date: DateISO;
   due_date?: DateISO;
@@ -81,23 +88,6 @@ export interface Expense {
   createdAt: DateISO;
   updatedAt: DateISO;
 }
-// export enum PaymentMethod {
-//   BankTransfer = 'BankTransfer',   
-//   CreditCard = 'CreditCard',      
-//   Cash = 'Cash',                  
-//   Other = 'Other'                 
-// }
-// export enum VendorStatus {
-//   Active = 'Active',
-//   Inactive = 'Inactive',
-//   Suspended = 'Suspended'
-// }
-// export enum VendorCategory {
-//   Equipment = 'Equipment',
-//   Services = 'Services',
-//   Maintenance = 'Maintenance',
-//   Other = 'Other'
-// }
 
 export enum PaymentMethod {
   CREDIT_CARD = "CREDIT_CARD",
@@ -106,11 +96,13 @@ export enum PaymentMethod {
   CHECK = "CHECK",
   OTHER = "OTHER",
 }
+
 export enum VendorStatus {
   Active = 'Active',
   Inactive = 'Inactive',
   Suspended = 'Suspended'
 }
+
 export enum VendorCategory {
   Equipment = 'Equipment',
   Services = 'Services',
@@ -132,7 +124,6 @@ export interface CreateVendorRequest {
   category?: VendorCategory | undefined;
   preferred_payment_method?: PaymentMethod | undefined;
   payment_terms?: string | undefined;
-
 }
 
 // Update vendor request
@@ -162,6 +153,12 @@ export interface CreateExpenseRequest {
   category: ExpenseCategory;
   description: string;
   amount: number;
+
+  // שדות חדשים גם כאן
+  isIncome: boolean;
+  storeOrVendor?: string;
+  purchasedBy?: string;
+
   tax?: number;
   date: DateISO;
   dueDate?: DateISO;
@@ -178,6 +175,12 @@ export interface UpdateExpenseRequest {
   category?: ExpenseCategory;
   description?: string;
   amount?: number;
+
+  // שדות חדשים גם כאן
+  isIncome?: boolean;
+  storeOrVendor?: string;
+  purchasedBy?: string;
+
   tax?: number;
   date?: DateISO;
   dueDate?: DateISO;
@@ -209,9 +212,14 @@ export interface MarkExpenseAsPaidRequest {
   reference?: string;
   notes?: string;
 }
+
 export enum PaymentTerms {
   NET_15 = 'Net 15',
   NET_30 = 'Net 30',
   EOM = 'End of Month',
   COD = 'Cash on Delivery'
+}
+export enum SourceType {
+  VENDOR = 'VENDOR',
+  STORE = 'STORE',
 }

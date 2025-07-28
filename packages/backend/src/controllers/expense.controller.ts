@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { ExpenseService } from "../services/expense.services";
+import { ExpenseService, getCashboxSummary } from "../services/expense.services";
 import type {
   CreateExpenseRequest,
   UpdateExpenseRequest,
@@ -148,3 +148,16 @@ export class ExpenseController {
     }
   }
 }
+// controllers/expense.controller.ts
+
+
+export async function getCashboxSummaryHandler(req: Request, res: Response) {
+  try {
+    const summary = await getCashboxSummary();
+    res.status(200).json(summary);
+  } catch (error) {
+    console.error("❌ שגיאה ב-controller של הקופה:", error);
+    res.status(500).json({ message: "שגיאה בקבלת מצב הקופה הקטנה" });
+  }
+}
+

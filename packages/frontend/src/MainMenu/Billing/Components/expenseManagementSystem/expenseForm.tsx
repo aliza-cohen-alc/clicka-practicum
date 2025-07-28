@@ -8,14 +8,13 @@ import FileUploader from '../FileUploader';
 import { Expense, ExpenseCategory, ExpenseStatus } from 'shared-types';
 import { useParams } from "react-router-dom";
 import { useVendorsStore } from '../../../../Stores/Billing/vendorsStore';
-import axiosInstance from '../../../../Service/Axios'; // נתיב בהתאם
+import axiosInstance from '../../../../Service/Axios';
 
 interface CreateExpenseFormProps {
   fixedCategory?: ExpenseCategory;
   onSave?: (newExpense: Expense) => void;
 }
 
-// מילונים
 const expenseCategoryLabels: Record<ExpenseCategory, string> = {
   RENT: 'שכירות',
   UTILITIES: 'חשבונות',
@@ -36,7 +35,6 @@ const expenseCategoryLabels: Record<ExpenseCategory, string> = {
   OTHER: 'אחר',
 };
 
-// סכימת אימות
 const schema = z.object({
   vendorId: z.string().min(1, 'יש לבחור ספק'),
   category: z.nativeEnum(ExpenseCategory),
@@ -47,6 +45,9 @@ const schema = z.object({
   reference: z.string().optional(),
   notes: z.string().optional(),
   receiptUrl: z.string().url('יש להזין קישור תקין').optional(),
+  is_income: z.string(), // תקבל מחרוזת 'true' או 'false'
+  purchased_from: z.string().min(1, 'יש להזין מקום רכישה'),
+  purchased_by: z.string().min(1, 'יש להזין רוכש'),
 });
 type ExpenseFormValues = z.infer<typeof schema>;
 
@@ -84,6 +85,9 @@ export const CreateExpenseForm: React.FC<CreateExpenseFormProps> = ({ fixedCateg
             reference: data.reference ?? "",
             notes: data.notes ?? "",
             receiptUrl: data.receipt_file?.url ?? "",
+            is_income: data.is_income ? 'true' : 'false',  // המרה למחרוזת
+            purchased_from: data.purchased_from ?? '',
+            purchased_by: data.purchased_by ?? '',
           });
         })
         .catch((error) => {
@@ -108,6 +112,9 @@ export const CreateExpenseForm: React.FC<CreateExpenseFormProps> = ({ fixedCateg
       reference: data.reference ?? null,
       notes: data.notes ?? null,
       receipt_file: data.receiptUrl ?? null,
+      is_income: data.is_income === 'true', // המרה חזרה ל-boolean
+      source_type: data.purchased_from,
+      purchaser_name: data.purchased_by,
       updated_at: new Date().toISOString(),
     };
 
@@ -131,6 +138,7 @@ export const CreateExpenseForm: React.FC<CreateExpenseFormProps> = ({ fixedCateg
   if (loading || loadingExpense) return <div>טוען...</div>;
 
   return (
+
     <Form
       schema={schema}
       onSubmit={handleSubmit}
@@ -152,9 +160,29 @@ export const CreateExpenseForm: React.FC<CreateExpenseFormProps> = ({ fixedCateg
           label: expenseCategoryLabels[val],
         }))}
       />
+      <SelectField
+        name="is_income"
+        label="סוג פעולה"
+        required
+        options={[
+          { value: 'true', label: "הכנסה" },
+          { value: 'false', label: "הוצאה" },
+        ]}
+      />
+      <SelectField
+        name="purchased_from"
+        label="איפה זה נקנה (חנות/ספק)"
+        required
+        options={[
+          { value: "STORE", label: "חנות" },
+          { value: "VENDOR", label: "ספק" },
+        ]}
+      />
+      <InputField name="purchased_by" label="מי קנה" required />
       <InputField name="description" label="תיאור" required />
       <NumberInputField name="amount" label="סכום" required />
       <InputField name="date" label="תאריך" type="date" required />
+
       <SelectField
         name="status"
         label="סטטוס תשלום"
@@ -165,6 +193,7 @@ export const CreateExpenseForm: React.FC<CreateExpenseFormProps> = ({ fixedCateg
         }))}
       />
       <InputField name="reference" label="אסמכתא" />
+
       <FileUploader
         onFilesUploaded={uploadedFiles => {
           const url = `https://drive.google.com/file/d/${uploadedFiles[0].id}`;
@@ -176,6 +205,7 @@ export const CreateExpenseForm: React.FC<CreateExpenseFormProps> = ({ fixedCateg
       />
       <InputField name="receiptUrl" label="קישור לקבלה" />
       <InputField name="notes" label="הערות" />
+
       <button
         type="submit"
         className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
