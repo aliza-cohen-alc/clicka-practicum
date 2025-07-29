@@ -134,7 +134,7 @@ const HomePage = () => {
       {/* Header */}
       <header className="bg-white/80 backdrop-blur-md shadow-xl border-b border-blue-100">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex justify-between items-center py-8">
+          <div className="flex justify-center items-center py-8">
             <div className="flex items-center space-x-6 space-x-reverse">
               <div className="relative">
                 <div className="w-16 h-16 bg-gradient-to-br from-blue-500 via-blue-600 to-indigo-600 rounded-2xl flex items-center justify-center shadow-lg">
@@ -147,21 +147,6 @@ const HomePage = () => {
                   קליקה
                 </h1>
                 <p className="text-gray-600 text-base font-medium">מערכת ניהול חללי עבודה משותפים מתקדמת</p>
-              </div>
-            </div>
-            <div className="flex items-center space-x-6 space-x-reverse bg-white/60 rounded-2xl px-6 py-4 shadow-lg">
-              <div className="text-center">
-                <p className="text-sm text-gray-500 font-medium">🕐 שעה נוכחית</p>
-                <p className="text-xl font-bold text-gray-900">
-                  {currentTime.toLocaleTimeString('he-IL')}
-                </p>
-              </div>
-              <div className="w-px h-12 bg-gradient-to-b from-transparent via-gray-300 to-transparent"></div>
-              <div className="text-center">
-                <p className="text-sm text-gray-500 font-medium">📅 תאריך היום</p>
-                <p className="text-xl font-bold text-gray-900">
-                  {currentTime.toLocaleDateString('he-IL')}
-                </p>
               </div>
             </div>
           </div>
@@ -186,6 +171,23 @@ const HomePage = () => {
             </p>
           </div>
           
+          {/* Time and Date */}
+          <div className="flex justify-center mb-12">
+            <div className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-lg px-8 py-4 border border-white/50">
+              <div className="flex items-center space-x-6 space-x-reverse text-center">
+                <div>
+                  <p className="text-sm text-gray-500 font-medium">תאריך היום</p>
+                  <p className="text-lg font-bold text-gray-900">{currentTime.toLocaleDateString('he-IL')}</p>
+                </div>
+                <div className="w-px h-8 bg-gray-300"></div>
+                <div>
+                  <p className="text-sm text-gray-500 font-medium">שעה נוכחית</p>
+                  <p className="text-lg font-bold text-gray-900">{currentTime.toLocaleTimeString('he-IL')}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
           {/* Stats Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
             {stats.map((stat, index) => (

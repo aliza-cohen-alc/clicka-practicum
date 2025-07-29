@@ -96,6 +96,39 @@ const handleCommand = (text: string) => {
     "עיון בלקוחות",
   ];
 
+  const newVendorKeywords = [
+    "ספק חדש",
+    "הוספת ספק",
+    "פתיחת ספק חדש",
+    "תוסיפי ספק",
+    "תפתחי ספק",
+    "לפתוח ספק",
+    "הוסף ספק",
+    "הכנסת ספק",
+    "צור ספק",
+    "קליטה של ספק",
+    "אני רוצה להוסיף ספק",
+    "אני צריכה ספק חדש",
+    "פתחי כרטיס ספק",
+    "חדש ספק",
+  ];
+
+  const vendorsListKeywords = [
+    "ספקים",
+    "כל הספקים",
+    "רשימת ספקים",
+    "תראי לי ספקים",
+    "אני רוצה לראות את הספקים",
+    "תפתחי את דף הספקים",
+    "דף ספקים",
+    "תציגי את הספקים",
+    "כל כרטיסי הספקים",
+    "הכרטיסים של הספקים",
+    "כרטיסי ספק",
+    "ספקים קיימים",
+    "עיון בספקים",
+  ];
+
   const matches = (input: string, keywords: string[]) =>
     keywords.some((kw) => input.includes(kw));
 
@@ -103,6 +136,10 @@ const handleCommand = (text: string) => {
     window.location.href = "http://localhost:3000/leadAndCustomer/customers/new";
   } else if (matches(lower, customersListKeywords)) {
     window.location.href = "http://localhost:3000/leadAndCustomer/customers";
+  } else if (matches(lower, newVendorKeywords)) {
+    window.location.href = "http://localhost:3000/vendors/new";
+  } else if (matches(lower, vendorsListKeywords)) {
+    window.location.href = "http://localhost:3000/vendor";
   } else {
     alert("לא הבנתי את הפקודה... 😕 נסי שוב בבקשה");
   }
