@@ -95,7 +95,18 @@ const handleCommand = (text: string) => {
     "עיון בלקוחות",
   ];
 
-  const newVendorKeywords = [
+  const newLead = [
+    "מתעניין חדש",
+    "הוספת מתעניין",
+    "צור מתעניין",
+    "פתחי מתעניין",
+    "הוסף מתעניין",
+    "אני רוצה להוסיף מתעניין",
+    "קליטה של מתעניין",
+    "לפתוח מתעניין",
+    "הכנסת מתעניין",
+  ];
+const newVendorKeywords = [
     "ספק חדש",
     "הוספת ספק",
     "פתיחת ספק חדש",
@@ -111,8 +122,44 @@ const handleCommand = (text: string) => {
     "פתחי כרטיס ספק",
     "חדש ספק",
   ];
+  const leadsList = [
+    "מתעניינים",
+    "רשימת מתעניינים",
+    "כל המתעניינים",
+    "תראי לי מתעניינים",
+    "אני רוצה לראות את המתעניינים",
+    "דף מתעניינים",
+    "עיון במתעניינים",
+  ];
 
-  const vendorsListKeywords = [
+  const sourcesGraph = [
+    "גרף מקורות",
+    "מקורות",
+    "תראי לי גרף מקורות",
+    "גרף של המקורות",
+    "ניתוח מקורות",
+    "דוח מקורות",
+    "גרף מקורות לקוחות",
+  ];
+
+  const contractList = [
+    "חוזים",
+    "רשימת חוזים",
+    "כל החוזים",
+    "תראי לי חוזים",
+    "אני רוצה לראות את החוזים",
+    "דף חוזים",
+    "עיון בחוזים",
+    "הסכמים",
+  ];
+
+  const history = [
+    "היסטוריית לקוח",
+    "היסטוריה של לקוח",
+    "פעילות לקוח",
+    "היסטוריה",
+  ];
+   const vendorsListKeywords = [
     "ספקים",
     "כל הספקים",
     "רשימת ספקים",
@@ -134,7 +181,18 @@ const handleCommand = (text: string) => {
   if (matches(lower, newCustomerKeywords)) {
     window.location.href = `${process.env.REACT_APP_BASE_URL}/leadAndCustomer/customers/new`;
   } else if (matches(lower, customersListKeywords)) {
-    window.location.href = "http://localhost:3000/leadAndCustomer/customers";
+    window.location.href = `${process.env.REACT_APP_BASE_URL}/leadAndCustomer/customers`;
+  } else if (matches(lower, newLead)) {
+    window.location.href = `${process.env.REACT_APP_BASE_URL}/leadAndCustomer/leads/interestedCustomerRegistration`;
+  } else if (matches(lower, leadsList)) {
+    window.location.href = `${process.env.REACT_APP_BASE_URL}/leadAndCustomer/leads`;
+  } else if (matches(lower, contractList)) {
+    window.location.href = `${process.env.REACT_APP_BASE_URL}/leadAndCustomer/contracts`;
+  } else if (matches(lower, sourcesGraph)) {
+    window.location.href = `${process.env.REACT_APP_BASE_URL}/leadAndCustomer/leads/LeadSourcesPieChart`;
+  } else if (matches(lower, history)) {
+    window.location.href = `${process.env.REACT_APP_BASE_URL}/customerHistory`;
+      window.location.href = "http://localhost:3000/leadAndCustomer/customers";
   } else if (matches(lower, newVendorKeywords)) {
     window.location.href = "http://localhost:3000/vendors/new";
   } else if (matches(lower, vendorsListKeywords)) {
