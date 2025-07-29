@@ -46,8 +46,8 @@ const schema = z.object({
   notes: z.string().optional(),
   receiptUrl: z.string().url('יש להזין קישור תקין').optional(),
   is_income: z.string(), // תקבל מחרוזת 'true' או 'false'
-  purchased_from: z.string().min(1, 'יש להזין מקום רכישה'),
-  purchased_by: z.string().min(1, 'יש להזין רוכש'),
+  source_type: z.string().min(1, 'יש להזין מקום רכישה'),
+  purchaser_name: z.string().min(1, 'יש להזין רוכש'),
 });
 type ExpenseFormValues = z.infer<typeof schema>;
 
@@ -86,8 +86,8 @@ export const CreateExpenseForm: React.FC<CreateExpenseFormProps> = ({ fixedCateg
             notes: data.notes ?? "",
             receiptUrl: data.receipt_file?.url ?? "",
             is_income: data.is_income ? 'true' : 'false',  // המרה למחרוזת
-            purchased_from: data.purchased_from ?? '',
-            purchased_by: data.purchased_by ?? '',
+            source_type: data.source_type ?? 'store',
+            purchaser_name: data.purchaser_name ?? '',
           });
         })
         .catch((error) => {
@@ -113,8 +113,8 @@ export const CreateExpenseForm: React.FC<CreateExpenseFormProps> = ({ fixedCateg
       notes: data.notes ?? null,
       receipt_file: data.receiptUrl ?? null,
       is_income: data.is_income === 'true', // המרה חזרה ל-boolean
-      source_type: data.purchased_from,
-      purchaser_name: data.purchased_by,
+      source_type: data.source_type,
+      purchaser_name: data.purchaser_name,
       updated_at: new Date().toISOString(),
     };
 
@@ -170,15 +170,15 @@ export const CreateExpenseForm: React.FC<CreateExpenseFormProps> = ({ fixedCateg
         ]}
       />
       <SelectField
-        name="purchased_from"
+        name="source_type"
         label="איפה זה נקנה (חנות/ספק)"
         required
         options={[
-          { value: "STORE", label: "חנות" },
-          { value: "VENDOR", label: "ספק" },
+          { value: "store", label: "חנות" },
+          { value: "vendor", label: "ספק" },
         ]}
       />
-      <InputField name="purchased_by" label="מי קנה" required />
+      <InputField name="purchaser_name" label="מי קנה" required />
       <InputField name="description" label="תיאור" required />
       <NumberInputField name="amount" label="סכום" required />
       <InputField name="date" label="תאריך" type="date" required />
@@ -196,11 +196,14 @@ export const CreateExpenseForm: React.FC<CreateExpenseFormProps> = ({ fixedCateg
 
       <FileUploader
         onFilesUploaded={uploadedFiles => {
-          const url = `https://drive.google.com/file/d/${uploadedFiles[0].id}`;
-          const event = new CustomEvent('setFieldValue', {
-            detail: { name: 'receiptUrl', value: url },
-          });
-          window.dispatchEvent(event);
+          if (uploadedFiles.length > 0) {
+            const url = `https://drive.google.com/file/d/${uploadedFiles[0].id}`;
+            const receiptInput = document.querySelector('input[name="receiptUrl"]') as HTMLInputElement;
+            if (receiptInput) {
+              receiptInput.value = url;
+              receiptInput.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+          }
         }}
       />
       <InputField name="receiptUrl" label="קישור לקבלה" />

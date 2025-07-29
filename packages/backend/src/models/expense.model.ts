@@ -24,21 +24,8 @@ export class ExpenseModel implements Expense {
   updatedAt: DateISO;
 
   is_income: boolean;
-  sourceType: 'vendor' | 'store';
-  purchaserName: string;
-
-  vendorId: string = '';
-  vendorName: string = '';
-  dueDate?: string;
-  paidDate?: string;
-  paymentMethod?: ExpensePaymentMethod;
-  invoiceNumber?: string;
-  invoiceFile?: FileReference;
-  receiptFile?: FileReference;
-  success: any;
-  approvedBy?: ID;
-  storeOrVendor?: string;
-  purchasedBy?: string;
+  source_type: 'vendor' | 'store';
+  purchaser_name: string;
 
   constructor(
     id: ID,
@@ -63,8 +50,8 @@ export class ExpenseModel implements Expense {
     createdAt: DateISO,
     updatedAt: DateISO,
     is_income: boolean,
-    sourceType: 'vendor' | 'store',
-    purchaserName: string
+    source_type: 'vendor' | 'store',
+    purchaser_name: string
   ) {
     this.id = id;
     this.vendor_id = vendor_id;
@@ -88,10 +75,8 @@ export class ExpenseModel implements Expense {
     this.createdAt = createdAt;
     this.updatedAt = updatedAt;
     this.is_income = is_income;
-    this.sourceType = sourceType;
-    this.purchaserName = purchaserName;
-    this.vendorId = vendor_id;
-    this.vendorName = vendor_name;
+    this.source_type = source_type;
+    this.purchaser_name = purchaser_name;
   }
 
   toDatabaseFormat() {
@@ -118,8 +103,8 @@ export class ExpenseModel implements Expense {
       created_at: this.createdAt,
       updated_at: this.updatedAt,
       is_income: this.is_income,
-      source_type: this.sourceType,
-      purchaser_name: this.purchaserName
+      source_type: this.source_type,
+      purchaser_name: this.purchaser_name
     };
   }
 

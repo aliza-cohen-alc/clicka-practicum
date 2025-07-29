@@ -69,10 +69,10 @@ export interface Expense {
   description: string;
   amount: number;
 
-  // השדות החדשים שהוספת:
+  // השדות החדשים:
   is_income: boolean; // האם זו הכנסה או הוצאה
-  store_or_vendor?: string; // חנות או ספק
-  purchased_by?: string; // מי ביצע את הקנייה
+  source_type: 'vendor' | 'store'; // חנות או ספק
+  purchaser_name: string; // מי ביצע את הקנייה
 
   tax?: number;
   date: DateISO;
@@ -155,9 +155,9 @@ export interface CreateExpenseRequest {
   amount: number;
 
   // שדות חדשים גם כאן
-  isIncome: boolean;
-  storeOrVendor?: string;
-  purchasedBy?: string;
+  is_income: boolean;
+  source_type: 'vendor' | 'store';
+  purchaser_name: string;
 
   tax?: number;
   date: DateISO;
@@ -177,9 +177,9 @@ export interface UpdateExpenseRequest {
   amount?: number;
 
   // שדות חדשים גם כאן
-  isIncome?: boolean;
-  storeOrVendor?: string;
-  purchasedBy?: string;
+  is_income?: boolean;
+  source_type?: 'vendor' | 'store';
+  purchaser_name?: string;
 
   tax?: number;
   date?: DateISO;

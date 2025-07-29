@@ -252,7 +252,6 @@ export async function uploadFileAndReturnReference(
   folderPath: string,
   vendorId?: ID
 ): Promise<DocumentModel> {
-//קבלת הטוקן מפונקציה
 const token= await tokenService.getSystemAccessToken();
 if (!token) {
   throw new Error('Missing system token');
@@ -260,15 +259,10 @@ if (!token) {
 if (!process.env.SYSTEM_EMAIL) {
     throw new Error('SYSTEM_EMAIL env var is missing');
 }
-  // 1. קבלת או יצירת התיקייה לפי הנתיב
   const folderId = await getOrCreateFolderByPath(folderPath, token??'');
-  // 2. העלאת הקובץ ל־Drive
   const uploaded = await uploadFileToDrive(file, token??'', folderId);
-  // 3. שליפת המטא-דאטה של הקובץ
   const metadata = await getFileMetadataFromDrive(uploaded.id!, token??'');
-  // 4. יצירת קישור ניווט נוח (לקובץ בתוך התיקייה)
   const fileUrl = `https://drive.google.com/drive/u/0/folders/${folderId}`;
-  // 5. בניית אובייקט מסוג FileReference
   const fileRef = new DocumentModel({
   id: uploaded.id!,
   name: metadata.name!,
@@ -281,7 +275,6 @@ if (!process.env.SYSTEM_EMAIL) {
   updated_at: metadata.modifiedTime ?? new Date().toISOString(),
 });
 console.log('File uploaded and reference created:', fileRef);
-// saveDocumentAndAttachToVendor('68c5904a-25e2-48aa-9483-ccf5dc0581fd', fileRef); // שמירת המסמך במסד הנתונים
   return fileRef;
 }
 

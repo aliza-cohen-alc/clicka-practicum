@@ -163,7 +163,7 @@ export async function shareFile(req: Request, res: Response, next: NextFunction)
 }
 export async function uploadFile(req: Request, res: Response, next: NextFunction) {
   const token =  req.cookies.session;
-  const file = req.file; // multer middleware אמור להעלות את הקובץ לפה
+  const file = req.file; 
   const folderPath = req.body.folderPath;
   if (!token) return next({ status: 401, message: 'Missing token' });
   if (!file) return next({ status: 400, message: 'Missing file' });

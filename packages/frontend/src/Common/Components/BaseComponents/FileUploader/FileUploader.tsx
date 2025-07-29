@@ -70,7 +70,6 @@ const FileUploader: React.FC<FileUploaderProps> = ({
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
       const selectedFiles = Array.from(e.target.files);
-      console.log('📥 Files selected via input:', selectedFiles);
       addFiles(selectedFiles);
     }
   };
@@ -79,13 +78,10 @@ const FileUploader: React.FC<FileUploaderProps> = ({
     e.preventDefault();
     setIsDragOver(false);
     const droppedFiles = Array.from(e.dataTransfer.files);
-    console.log('📥 Files dropped:', droppedFiles);
     addFiles(droppedFiles);
   };
 
   const addFiles = (newFiles: File[]) => {
-    console.log('📥 Adding files:', newFiles);
-
     const validFiles = newFiles.filter(file => {
       if (file.size > MAX_FILE_SIZE) {
         showAlert(
