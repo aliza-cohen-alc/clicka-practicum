@@ -1,9 +1,18 @@
-import type { DateISO, Expense, ExpenseCategory, ExpensePaymentMethod, ExpenseStatus, FileReference, ID } from "shared-types";
+import type {
+  DateISO,
+  Expense,
+  ExpenseCategory, 
+  ExpensePaymentMethod,
+  ExpenseStatus,
+  FileReference,
+  ID
+} from "shared-types";
 
 export class ExpenseModel implements Expense {
   id: ID;
   vendor_id: ID;
   vendor_name: string;
+  category_id: string;
   category: ExpenseCategory;
   description: string;
   amount: number;
@@ -22,16 +31,16 @@ export class ExpenseModel implements Expense {
   approvedAt?: DateISO;
   createdAt: DateISO;
   updatedAt: DateISO;
-
   is_income: boolean;
-  source_type: 'vendor' | 'store';
+  source_type: "vendor" | "store";
   purchaser_name: string;
-
+  
   constructor(
     id: ID,
     vendor_id: ID,
     vendor_name: string,
-    category: ExpenseCategory,
+    category_id: string,
+    category: ExpenseCategory | undefined,
     description: string,
     amount: number,
     tax: number | undefined,
@@ -50,13 +59,14 @@ export class ExpenseModel implements Expense {
     createdAt: DateISO,
     updatedAt: DateISO,
     is_income: boolean,
-    source_type: 'vendor' | 'store',
+    source_type: "vendor" | "store",
     purchaser_name: string
   ) {
     this.id = id;
     this.vendor_id = vendor_id;
     this.vendor_name = vendor_name;
-    this.category = category;
+    this.category_id = category_id;
+this.category = category!;
     this.description = description;
     this.amount = amount;
     this.tax = tax;
@@ -78,13 +88,14 @@ export class ExpenseModel implements Expense {
     this.source_type = source_type;
     this.purchaser_name = purchaser_name;
   }
+  
 
   toDatabaseFormat() {
     return {
       id: this.id,
       vendor_id: this.vendor_id,
       vendor_name: this.vendor_name,
-      category: this.category,
+      category_id: this.category_id,
       description: this.description,
       amount: this.amount,
       tax: this.tax,
@@ -104,7 +115,7 @@ export class ExpenseModel implements Expense {
       updated_at: this.updatedAt,
       is_income: this.is_income,
       source_type: this.source_type,
-      purchaser_name: this.purchaser_name
+      purchaser_name: this.purchaser_name,
     };
   }
 
@@ -113,6 +124,7 @@ export class ExpenseModel implements Expense {
       dbData.id,
       dbData.vendor_id,
       dbData.vendor_name,
+      dbData.category_id,
       dbData.category,
       dbData.description,
       dbData.amount,
@@ -134,10 +146,11 @@ export class ExpenseModel implements Expense {
       dbData.is_income,
       dbData.source_type,
       dbData.purchaser_name
+
     );
   }
 
   static fromDatabaseFormatArray(dbDataArray: any[]): ExpenseModel[] {
-    return dbDataArray.map(dbData => ExpenseModel.fromDatabaseFormat(dbData));
+    return dbDataArray.map(ExpenseModel.fromDatabaseFormat);
   }
 }

@@ -1,25 +1,28 @@
 // expense-types.d.ts
 import { ID, DateISO, FileReference, ApiResponse, PaginatedResponse } from './core';
-
 // Expense category enum
-export enum ExpenseCategory {
-  RENT = 'RENT',
-  UTILITIES = 'UTILITIES',
-  CLEANING = 'CLEANING',
-  MAINTENANCE = 'MAINTENANCE',
-  OFFICE_SUPPLIES = 'OFFICE_SUPPLIES',
-  REFRESHMENTS = 'REFRESHMENTS',
-  MARKETING = 'MARKETING',
-  SALARIES = 'SALARIES',
-  INSURANCE = 'INSURANCE',
-  SOFTWARE = 'SOFTWARE',
-  PROFESSIONAL_SERVICES = 'PROFESSIONAL_SERVICES',
-  TAXES = 'TAXES',
-  EVENTS = 'EVENTS',
-  FURNITURE = 'FURNITURE',
-  EQUIPMENT = 'EQUIPMENT',
-  PETTY_CASH = 'PETTY_CASH',
-  OTHER = 'OTHER'
+// export enum ExpenseCategory {
+//   RENT = 'RENT',
+//   UTILITIES = 'UTILITIES',
+//   CLEANING = 'CLEANING',
+//   MAINTENANCE = 'MAINTENANCE',
+//   OFFICE_SUPPLIES = 'OFFICE_SUPPLIES',
+//   REFRESHMENTS = 'REFRESHMENTS',
+//   MARKETING = 'MARKETING',
+//   SALARIES = 'SALARIES',
+//   INSURANCE = 'INSURANCE',
+//   SOFTWARE = 'SOFTWARE',
+//   PROFESSIONAL_SERVICES = 'PROFESSIONAL_SERVICES',
+//   TAXES = 'TAXES',
+//   EVENTS = 'EVENTS',
+//   FURNITURE = 'FURNITURE',
+//   EQUIPMENT = 'EQUIPMENT',
+//   PETTY_CASH = 'PETTY_CASH',
+//   OTHER = 'OTHER'
+// }
+export interface ExpenseCategory {
+  id: string;
+  name: string;
 }
 
 // Expense status enum
@@ -65,11 +68,12 @@ export interface Expense {
   id: ID;
   vendor_id: ID;
   vendor_name: string;
-  category: ExpenseCategory;
+  category_id: string; // מזהה בלבד - נשמר במסד
+  category?: ExpenseCategory; // אובייקט מלא - צד לקוח בלבד
   description: string;
   amount: number;
 
-  // השדות החדשים:
+  // שדות חדשים
   is_income: boolean; // האם זו הכנסה או הוצאה
   source_type: 'vendor' | 'store'; // חנות או ספק
   purchaser_name: string; // מי ביצע את הקנייה
@@ -88,7 +92,12 @@ export interface Expense {
   createdAt: DateISO;
   updatedAt: DateISO;
 }
-
+// export enum PaymentMethod {
+//   BankTransfer = 'BankTransfer',   
+//   CreditCard = 'CreditCard',      
+//   Cash = 'Cash',                  
+//   Other = 'Other'                 
+// }
 export enum PaymentMethod {
   CREDIT_CARD = "CREDIT_CARD",
   BANK_TRANSFER = "BANK_TRANSFER",
@@ -96,13 +105,11 @@ export enum PaymentMethod {
   CHECK = "CHECK",
   OTHER = "OTHER",
 }
-
 export enum VendorStatus {
   Active = 'Active',
   Inactive = 'Inactive',
   Suspended = 'Suspended'
 }
-
 export enum VendorCategory {
   Equipment = 'Equipment',
   Services = 'Services',
@@ -124,6 +131,7 @@ export interface CreateVendorRequest {
   category?: VendorCategory | undefined;
   preferred_payment_method?: PaymentMethod | undefined;
   payment_terms?: string | undefined;
+
 }
 
 // Update vendor request
@@ -194,7 +202,7 @@ export interface UpdateExpenseRequest {
 // Get expenses request
 export interface GetExpensesRequest {
   vendorId?: ID;
-  category?: ExpenseCategory[];
+  category?: string[];
   status?: ExpenseStatus[];
   dateFrom?: DateISO;
   dateTo?: DateISO;
@@ -212,13 +220,14 @@ export interface MarkExpenseAsPaidRequest {
   reference?: string;
   notes?: string;
 }
-
 export enum PaymentTerms {
   NET_15 = 'Net 15',
   NET_30 = 'Net 30',
   EOM = 'End of Month',
   COD = 'Cash on Delivery'
 }
+
+// Enum חדש בלבד
 export enum SourceType {
   VENDOR = 'VENDOR',
   STORE = 'STORE',

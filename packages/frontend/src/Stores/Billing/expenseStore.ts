@@ -89,6 +89,7 @@ interface ExpenseState {
 
   // פעולות CRUD
   fetchExpenses: () => Promise<void>; // שליפת כל ההוצאות
+  fetchPettyCashExpenses: () => Promise<void>; // שליפת הוצאות קופה קטנה
   fetchExpenseDetails: (expenseId: ID) => Promise<void>; // שליפת פרטי הוצאה ספציפית
   createExpense: (expenseData: Expense) => Promise<Expense | null>; // יצירת הוצאה חדשה
   updateExpense: (expenseId: ID, updatedExpenseData: Expense) => Promise<Expense | null>; // עדכון הוצאה קיימת
@@ -101,6 +102,17 @@ interface ExpenseState {
   // ניהול טופס
   handleFieldChange: (field: keyof Expense, value: any) => void; // עדכון שדה בטופס
   resetForm: () => void; // איפוס טופס
+
+  // חישובי קופה קטנה
+  getPettyCashSummary: () => {
+    totalIncome: number;
+    totalExpenses: number;
+    balance: number;
+    incomeCount: number;
+    expenseCount: number;
+  };
+  getExpensesBySourceType: (sourceType: 'vendor' | 'store') => Expense[];
+  getExpensesByPurchaser: (purchaserName: string) => Expense[];
 }
 
 export const useExpenseStore = create<ExpenseState>((set, get) => ({
@@ -230,5 +242,52 @@ export const useExpenseStore = create<ExpenseState>((set, get) => ({
   // --- איפוס טופס ---
   resetForm: () => {
     set({ selectedExpense: undefined, error: undefined });
+  },
+
+  // --- חישוב מצב הקופה הקטנה ---
+  getPettyCashSummary: () => {
+    const { expenses } = get();
+    const income = expenses.filter(expense => expense.is_income);
+    const expenseItems = expenses.filter(expense => !expense.is_income);
+    
+    const totalIncome = income.reduce((sum, item) => sum + item.amount, 0);
+    const totalExpenses = expenseItems.reduce((sum, item) => sum + item.amount, 0);
+    
+    return {
+      totalIncome,
+      totalExpenses,
+      balance: totalIncome - totalExpenses,
+      incomeCount: income.length,
+      expenseCount: expenseItems.length
+    };
+  },
+
+  // --- סינון לפי מקור (ספק/חנות) ---
+  getExpensesBySourceType: (sourceType: 'vendor' | 'store') => {
+    const { expenses } = get();
+    return expenses.filter(expense => expense.source_type === sourceType);
+  },
+
+  // --- סינון לפי קונה ---
+  getExpensesByPurchaser: (purchaserName: string) => {
+    const { expenses } = get();
+    return expenses.filter(expense => 
+      expense.purchaser_name.toLowerCase().includes(purchaserName.toLowerCase())
+    );
+  },
+
+  // --- שליפת הוצאות קופה קטנה ---
+  fetchPettyCashExpenses: async () => {
+    set({ loading: true });
+    try {
+      console.log('Fetching petty cash from:', `${API_BASE_URL}/api/expenses/petty-cash`);
+      const response = await fetch(`${API_BASE_URL}/api/expenses/petty-cash`);
+      console.log('Response status:', response.status);
+      if (!response.ok) throw new Error('Failed to fetch petty cash expenses');
+      const data = await response.json();
+      set({ expenses: data, loading: false, error: undefined });
+    } catch (error: any) {
+      set({ error: error.message, loading: false });
+    }
   },
 }));

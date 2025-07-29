@@ -60,6 +60,8 @@ export const menus: Menu[] = [
       { label: 'גבייה', path: '/billing/collection' },
       { label: 'תשלומים', path: '/payments' },
       { label: 'הוצאות', path: '/expenses' },
+      { label: 'קופה קטנה', path: '/billing/expenses' },
+      { label: 'ספקים', path: '/vendor' },
       { label: 'תמחור', path: '/pricing' }
     ]
   },

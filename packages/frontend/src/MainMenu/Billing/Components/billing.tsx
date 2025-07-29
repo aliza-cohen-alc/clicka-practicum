@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router-dom';
+import { ExpenseManagement } from './expenseManagementSystem/expenseManagement';
 // import '../Css/Billing.css';
-import { FinancialReportsDashboard } from './FinancialReports/FinancialReportsDashboard';
+// import { FinancialReportsDashboard } from './FinancialReports/FinancialReportsDashboard';
 
 export const Billing = () => {
 
@@ -8,7 +9,9 @@ export const Billing = () => {
 
     return (
         <Routes>
-            <Route path="*" element={<FinancialReportsDashboard />} />
+            <Route path="/expenses" element={<ExpenseManagement />} />
+            <Route path="/" element={<ExpenseManagement />} />
+            {/* <Route path="*" element={<FinancialReportsDashboard />} /> */}
 
         </Routes>
     )

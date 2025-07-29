@@ -2,6 +2,7 @@
 // expense-types.d.ts
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ExpensePaymentMethod = exports.ExpenseStatus = exports.ExpenseCategory = void 0;
+
 // Expense category enum
 var ExpenseCategory;
 (function (ExpenseCategory) {
@@ -23,6 +24,7 @@ var ExpenseCategory;
     ExpenseCategory["PETTY_CASH"] = "PETTY_CASH";
     ExpenseCategory["OTHER"] = "OTHER";
 })(ExpenseCategory || (exports.ExpenseCategory = ExpenseCategory = {}));
+
 // Expense status enum
 var ExpenseStatus;
 (function (ExpenseStatus) {
@@ -31,6 +33,7 @@ var ExpenseStatus;
     ExpenseStatus["PAID"] = "PAID";
     ExpenseStatus["REJECTED"] = "REJECTED";
 })(ExpenseStatus || (exports.ExpenseStatus = ExpenseStatus = {}));
+
 // Payment method (for expenses)
 var ExpensePaymentMethod;
 (function (ExpensePaymentMethod) {
