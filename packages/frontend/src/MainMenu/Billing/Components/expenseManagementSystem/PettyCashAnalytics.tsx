@@ -3,7 +3,7 @@ import { useExpenseStore } from '../../../../Stores/Billing/expenseStore';
 import { Expense } from 'shared-types';
 
 export const PettyCashAnalytics: React.FC = () => {
-  const { expenses, fetchPettyCashExpenses, getExpensesBySourceType, getExpensesByPurchaser } = useExpenseStore();
+  const { expenses, fetchPettyCashExpenses } = useExpenseStore();
   const [selectedFilter, setSelectedFilter] = useState<'all' | 'vendor' | 'store'>('all');
   const [selectedPurchaser, setSelectedPurchaser] = useState<string>('');
   const [filteredExpenses, setFilteredExpenses] = useState<Expense[]>([]);

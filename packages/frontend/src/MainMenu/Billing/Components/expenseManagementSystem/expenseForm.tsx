@@ -12,14 +12,13 @@ import FileUploader from '../../../../Common/Components/BaseComponents/FileUploa
 // import { getExpenseCategories } from '../../../../';
 
 import {
-  ExpenseCategory,
   ExpenseStatus,
   Vendor,
   VendorCategory,
   VendorStatus,
   PaymentMethod,
 } from 'shared-types';
-import { useVendorsStore } from "../../../../Stores/Billing/vendorsStore";
+
 
 import { Trash2 } from "lucide-react";
 

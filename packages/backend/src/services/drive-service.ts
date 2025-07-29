@@ -3,6 +3,7 @@ import { FileReference, ID } from 'shared-types';
 import { Readable } from 'stream';
 import { UserTokenService } from './userTokenService';
 import { DocumentModel } from '../models/document.model';
+import { saveDocument } from './document.service';
 
 function getAuth(token: string) {
   const auth = new google.auth.OAuth2();
@@ -244,13 +245,13 @@ export async function getOrCreateFolderByPath(
   // שלב 3: העלה את הקובץ
   return await uploadFileToDrive(file, token, folderId);
 }
- 
+
 const tokenService = new UserTokenService();
-//פונקציה שמחזירה אובייקט FileReference
+
 export async function uploadFileAndReturnReference(
   file: Express.Multer.File,
   folderPath: string,
-  vendorId?: ID
+  userToken?: string | null
 ): Promise<DocumentModel> {
 const token= await tokenService.getSystemAccessToken();
 if (!token) {
