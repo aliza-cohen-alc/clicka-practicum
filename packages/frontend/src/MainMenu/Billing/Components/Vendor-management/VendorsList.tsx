@@ -4,10 +4,10 @@ import { Button } from "../../../../Common/Components/BaseComponents/Button";
 import React, { useState, useEffect } from "react";
 import { TextField, Stack } from "@mui/material";
 import { showAlert } from "../../../../Common/Components/BaseComponents/ShowAlert";
-import { ShowAlertWarn } from "../../../../Common/Components/showAlertWarn";
 import axiosInstance from "../../../../Service/Axios";
 import { useVendorsStore } from "../../../../Stores/Billing/vendorsStore";
 import VendorSummary from "./VendorSummary";
+import { ShowAlertWarn } from "../../../../Common/Components/BaseComponents/showAlertWarn";
 
 interface VendorCardProps {
   vendor: Vendor;

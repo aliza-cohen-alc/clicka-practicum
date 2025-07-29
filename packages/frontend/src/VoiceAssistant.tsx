@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { showAlert } from "./Common/Components/BaseComponents/ShowAlert";
 
 declare global {
   interface Window {
@@ -23,9 +24,7 @@ export const VoiceCommand = () => {
 
     recognition.onresult = (event: any) => {
       const transcript = event.results[0][0].transcript;
-      // const wakeWord = "מירי";
 
-      
       console.log("הפקודה שהתקבלה:", transcript);
       handleCommand(transcript);
     };
@@ -133,7 +132,7 @@ const handleCommand = (text: string) => {
     keywords.some((kw) => input.includes(kw));
 
   if (matches(lower, newCustomerKeywords)) {
-    window.location.href = "http://localhost:3000/leadAndCustomer/customers/new";
+    window.location.href = `${process.env.REACT_APP_BASE_URL}/leadAndCustomer/customers/new`;
   } else if (matches(lower, customersListKeywords)) {
     window.location.href = "http://localhost:3000/leadAndCustomer/customers";
   } else if (matches(lower, newVendorKeywords)) {
@@ -141,7 +140,6 @@ const handleCommand = (text: string) => {
   } else if (matches(lower, vendorsListKeywords)) {
     window.location.href = "http://localhost:3000/vendor";
   } else {
-    alert("לא הבנתי את הפקודה... 😕 נסי שוב בבקשה");
+    showAlert("","לא הבנתי את הפקודה... 😕 נסי שוב בבקשה","warning");
   }
 };
-
