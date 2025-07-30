@@ -5,25 +5,21 @@ import MobileMenu from '../MobileMenu/MobileMenu';
 import { useMediaQuery } from 'react-responsive';
 import { menus } from '../menuData';
 import { T } from '../../Common/Service/T';
-import logo from '../Assets/Klika Logo.jpg'; 
-
+import logo from '../Assets/Klika Logo.jpg';
+import { Link } from 'react-router-dom';
 const TopNav = () => {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [hoveredMenu, setHoveredMenu] = useState<string | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const [clickedMenuKey, setClickedMenuKey] = useState<string>('');
-
   const isMenuOpen = (menu: string) =>
     openMenu === menu || (hoveredMenu === menu && !openMenu);
-
   const toggleMenu = (menu: string) => {
     setOpenMenu(prev => (prev === menu ? null : menu));
   };
-
   const [mobileOpen, setMobileOpen] = useState(false);
-  const isMobile = useMediaQuery({ maxWidth: 970 });
-
+  const isMobile = useMediaQuery({ maxWidth: 1000 });
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(e.target as Node)) {
@@ -33,15 +29,13 @@ const TopNav = () => {
     document.addEventListener('click', handleClickOutside);
     return () => document.removeEventListener('click', handleClickOutside);
   }, []);
-
   return (
     <nav className={styles.topNav} ref={navRef}>
       {!isMobile && (
-        <div className={styles.logoWrapper}>
-          <img src={logo} alt="Clicka Logo" className={styles.logo} />
-        </div>
+<Link to="/" className={styles.logoWrapper}>
+  <img src={logo} alt="Clicka Logo" className={styles.logo} />
+</Link>
       )}
-
       {isMobile && !mobileOpen && (
         <button
           onClick={() => setMobileOpen(true)}
@@ -54,7 +48,6 @@ const TopNav = () => {
       {isMobile && (
         <MobileMenu isOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
       )}
-
       {!isMobile && (
         <ul className={styles.navList}>
           {menus.map(menu => (
@@ -97,5 +90,4 @@ const TopNav = () => {
     </nav>
   );
 };
-
 export default TopNav;

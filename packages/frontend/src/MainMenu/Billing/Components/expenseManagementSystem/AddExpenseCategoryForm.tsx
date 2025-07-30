@@ -1,5 +1,3 @@
-// src/MainMenu/Billing/Components/expenseManagementSystem/AddExpenseCategoryForm.tsx
-
 import { useState } from "react";
 import axios from "axios";
 

@@ -1,13 +1,12 @@
 import type {
   DateISO,
   Expense,
-  ExpenseCategory, 
+  ExpenseCategory,
   ExpensePaymentMethod,
   ExpenseStatus,
   FileReference,
   ID
 } from "shared-types";
-
 export class ExpenseModel implements Expense {
   id: ID;
   vendor_id: ID;
@@ -34,7 +33,6 @@ export class ExpenseModel implements Expense {
   is_income: boolean;
   source_type: "vendor" | "store";
   purchaser_name: string;
-  
   constructor(
     id: ID,
     vendor_id: ID,
@@ -88,8 +86,6 @@ this.category = category!;
     this.source_type = source_type;
     this.purchaser_name = purchaser_name;
   }
-  
-
   toDatabaseFormat() {
     return {
       id: this.id,
@@ -118,7 +114,6 @@ this.category = category!;
       purchaser_name: this.purchaser_name,
     };
   }
-
   static fromDatabaseFormat(dbData: any): ExpenseModel {
     return new ExpenseModel(
       dbData.id,
@@ -146,10 +141,8 @@ this.category = category!;
       dbData.is_income,
       dbData.source_type,
       dbData.purchaser_name
-
     );
   }
-
   static fromDatabaseFormatArray(dbDataArray: any[]): ExpenseModel[] {
     return dbDataArray.map(ExpenseModel.fromDatabaseFormat);
   }

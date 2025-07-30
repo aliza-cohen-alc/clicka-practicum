@@ -8,12 +8,9 @@ import type {
   GetExpensesRequest,
   MarkExpenseAsPaidRequest,
 } from "shared-types";
-
 export class ExpenseController {
   expenseService = new ExpenseService();
-
   // ------------------- EXPENSE METHODS -------------------
-
   async getAllExpenses1(req: Request, res: Response) {
     const result = await this.expenseService.getExpenses1();
     if (result) {
@@ -22,7 +19,6 @@ export class ExpenseController {
       res.status(500).json({ error: "Failed to fetch expenses" });
     }
   }
-
   async createExpense(req: Request, res: Response) {
     const expenseData: CreateExpenseRequest = req.body;
     console.log('Prepared expense data:', JSON.stringify(expenseData, null, 2));
@@ -33,7 +29,6 @@ export class ExpenseController {
       res.status(500).json({ error: "Failed to create expense" });
     }
   }
-
   async getAllExpenses(req: Request, res: Response) {
     const filters: GetExpensesRequest = req.query as unknown as GetExpensesRequest;
     const result = await this.expenseService.getExpenses(filters);
@@ -43,7 +38,6 @@ export class ExpenseController {
       res.status(500).json({ error: "Failed to fetch expenses" });
     }
   }
-
   async getExpenseById(req: Request, res: Response) {
     const expenseId = req.params.id;
     const result = await this.expenseService.getExpenseById(expenseId);
@@ -53,7 +47,6 @@ export class ExpenseController {
       res.status(404).json({ error: "Expense not found" });
     }
   }
-
   async updateExpense(req: Request, res: Response) {
     const expenseId = req.params.id;
     const updateData: UpdateExpenseRequest = req.body;
@@ -65,7 +58,6 @@ export class ExpenseController {
       res.status(500).json({ error: "Failed to update expense" });
     }
   }
-
     async markExpenseAsPaid(req: Request, res: Response) {
         const expenseId = req.params.id; // קריאת ה-ID מתוך ה-params
         const paidData: MarkExpenseAsPaidRequest = req.body; // קריאת נתוני התשלום מתוך גוף הבקשה
@@ -76,7 +68,6 @@ export class ExpenseController {
             res.status(500).json({ error: "Failed to mark expense as paid" }); // כשלון: החזרת שגיאה
         }
     }
-
   async deleteExpense(req: Request, res: Response) {
     const expenseId = req.params.id;
     const result = await this.expenseService.deleteExpense(expenseId);
@@ -86,13 +77,11 @@ export class ExpenseController {
       res.status(500).json({ error: "Failed to delete expense" });
     }
   }
-
   async getExpensesByPage(req: Request, res: Response) {
     try {
       const pageNum = Math.max(1, Number(req.params.page) || 1);
       const limitNum = Math.max(1, Number(req.params.limit) || 50);
       const filtersForService = { page: pageNum, limit: limitNum };
-
       const expenses = await this.expenseService.getExpensesByPage(filtersForService);
       if (expenses.length > 0) {
         res.status(200).json(expenses);
@@ -103,7 +92,6 @@ export class ExpenseController {
       res.status(500).json({ message: "Server error", error: error?.message || error });
     }
   }
-
   async getExpensesByFilter(req: Request, res: Response) {
     const filters = req.query.id ? { id: req.query.id } : req.query;
     try {
@@ -117,7 +105,6 @@ export class ExpenseController {
       res.status(500).json({ message: "Error filtering expenses", error });
     }
   }
-
   async getPettyCashExpenses(req: Request, res: Response) {
     const result = await this.expenseService.getPettyCashExpenses();
     if (result) {
@@ -126,9 +113,7 @@ export class ExpenseController {
       res.status(500).json({ error: "Failed to fetch petty cash expenses" });
     }
   }
-
   // ------------------- CATEGORY METHODS -------------------
-
   async getAllCategories(req: Request, res: Response) {
     const categories = await this.expenseService.getAllExpenseCategories();
     if (categories) {
@@ -137,7 +122,6 @@ export class ExpenseController {
       res.status(500).json({ error: "Failed to fetch categories" });
     }
   }
-
   async createCategory(req: Request, res: Response) {
     try {
       console.log('Creating category with data:', req.body);
@@ -161,7 +145,6 @@ export class ExpenseController {
       }
     }
   }
-
   async deleteCategory(req: Request, res: Response) {
     try {
       console.log('Deleting category with ID:', req.params.id);
@@ -182,8 +165,4 @@ export class ExpenseController {
       }
     }
   }
-  
   }
-
-
-

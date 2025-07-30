@@ -14,14 +14,16 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    name: 'fileInput',
-    label: 'העלאת קובץ',
+    name: 'example',
+    label: 'Test File Input',
+    required: true,
+    multiple: true,
   },
   render: (args) => {
     const methods = useForm();
     return (
       <FormProvider {...methods}> {/* עוטף את הקומפוננטה ב־FormProvider */}
-        <FileInputField {...args} />
+        {/* <FileInputField {...args} /> */}
       </FormProvider>
     );
   },
