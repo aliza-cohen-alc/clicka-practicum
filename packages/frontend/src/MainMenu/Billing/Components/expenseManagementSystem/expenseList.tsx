@@ -28,39 +28,85 @@ export const ExpenseList = () => {
     const [searchTerm, setSearchTerm] = useState("");
     const navigate = useNavigate();
     const [selectedId, setSelectedId] = useState<string | null>(null);
+    const [selectedCategory, setSelectedCategory] = useState<string>("");
+    const [categories, setCategories] = useState<{ value: string; label: string }[]>([]);
 
     const fetchExpenses = async () => {
         try {
             const response = await axiosInstance.get("/expenses/by-page", {
-                params: { page, limit: 50 },
+                params: {
+                    page,
+                    limit: 20, // או כל מספר שמתאים לך
+                    categories: selectedCategory || undefined, // אם יש קטגוריה נבחרת, נשלח אותה
+                },
             });
 
-            const data: Expense[] = response.data;
+            const newExpenses: Expense[] = response.data;
 
-            if (data.length < 50) setHasMore(false);
+            if (newExpenses.length === 0) {
+                setHasMore(false); // אין יותר עמודים לטעון
+                return;
+            }
 
-            setExpenses((prev) => {
-                const ids = new Set(prev.map((e) => e.id));
-                const uniqueNew = data.filter((expense) => !ids.has(expense.id));
-                return [...prev, ...uniqueNew];
-            });
-
-            setAllExpenses((prev) => {
-                const ids = new Set(prev.map((e) => e.id));
-                const uniqueNew = data.filter((expense) => !ids.has(expense.id));
-                return [...prev, ...uniqueNew];
-            });
+            setAllExpenses((prev) => [...prev, ...newExpenses]);
+            setExpenses((prev) => [...prev, ...newExpenses]);
         } catch (error) {
-            console.error("Error fetching expenses:", error);
+            console.error("שגיאה בעת שליפת ההוצאות:", error);
+
         }
     };
 
+    // useEffect(() => {
+    //     axiosInstance
+    //         .get("/expenses/categories")
+    //         .then((res) => {
+    //             setCategories(res.data); // מניח שמחזיר מערך של מחרוזות
+    //         })
+    //         .catch((err) => {
+    //             console.error("שגיאה בטעינת קטגוריות", err);
+    //         });
+    // }, []);
+    // useEffect(() => {
+    //     fetchExpenses();
+    //     // eslint-disable-next-line
+    // }, [page]);
+
+    //     if (!isSearching) {
+    //         fetchExpenses();
+    //     }
+    //     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // }, [page, isSearching]);
+
     useEffect(() => {
-        if (!isSearching) {
+        const fetchVendorsAndCategories = async () => {
+            try {
+                const categoryRes = await fetch(`${process.env.REACT_APP_API_URL ?? 'http://localhost:3001'}/expenses/categories`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                });
+                if (!categoryRes.ok) throw new Error('Failed to fetch categories');
+                const categoryJson = await categoryRes.json();
+                console.log('קטגוריות נשלפו:', categoryJson);
+                const formattedCategories = categoryJson.map((cat: any) => ({
+                    value: cat.id,
+                    label: cat.name,
+                }));
+                setCategories(formattedCategories);
+            } catch (error) {
+                console.error('שגיאה בשליפת מידע:', error);
+                alert('שגיאה בטעינת נתונים: ' + error);
+            }
+        };
+        fetchVendorsAndCategories();
+    }, []);
+    useEffect(() => {
+        if (!selectedCategory) {
             fetchExpenses();
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [page, isSearching]);
+    }, []);
 
     useEffect(() => {
         if (!loaderRef.current || !hasMore || isSearching) return;
@@ -107,6 +153,36 @@ export const ExpenseList = () => {
             }
         }
     };
+    useEffect(() => {
+        const loadByCategory = async () => {
+            setExpenses([]);
+            setAllExpenses([]);
+            setPage(1);
+            setHasMore(false);
+
+            if (!selectedCategory) {
+                setHasMore(true);
+                fetchExpenses(); // טען את כל ההוצאות
+                return;
+            }
+
+            try {
+                const response = await axiosInstance.get("/expenses/filter", {
+                    params: { categoryId: selectedCategory },
+                });
+
+                const filteredExpenses: Expense[] = response.data;
+                setExpenses(filteredExpenses);
+                setAllExpenses(filteredExpenses);
+            } catch (error) {
+                console.error("שגיאה בסינון לפי קטגוריה:", error);
+            }
+        };
+
+        loadByCategory();
+        // תלות ב־selectedCategory בלבד!
+    }, [selectedCategory]);
+
 
     const deleteCurrentExpense = async (id: string) => {
         try {
@@ -142,7 +218,12 @@ export const ExpenseList = () => {
             header: "פרטים",
             accessor: "id",
             render: (value, row) => (
-                <Button variant="primary" size="sm" onClick={() => setSelectedId(row.id)}>
+                <Button
+                    variant="primary"
+                    size="sm"
+                    onClick={() => setSelectedId(row.id)}
+                >
+
                     פרטים
                 </Button>
             ),
@@ -164,6 +245,23 @@ export const ExpenseList = () => {
                 onChange={(e) => handleSearch(e.target.value)}
                 style={{ padding: "8px", width: "250px", marginBottom: "16px" }}
             />
+            <div style={{ marginBottom: "16px" }}>
+                <label htmlFor="category-select">סינון לפי קטגוריה:</label>{" "}
+                <select
+                    id="category-select"
+                    value={selectedCategory}
+                    onChange={(e) => setSelectedCategory(e.target.value)}
+                >
+                    <option value="">-- כל הקטגוריות --</option>
+                    {categories.map((cat) => (
+                        <option key={cat.value} value={cat.value}>
+                            {cat.label}
+                        </option>
+                    ))}
+                </select>
+
+            </div>
+
             <Table<ValuesToTable>
                 data={valuesToTable}
                 columns={Columns}

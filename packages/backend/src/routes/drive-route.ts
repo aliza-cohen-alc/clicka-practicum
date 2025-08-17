@@ -26,8 +26,9 @@ router.post('/v3/files', upload.single('file'), postFile);
 router.delete('/v3/files/:fileId', deleteFile);
 router.post('/v3/files/:fileId/permissions', shareFile);
 router.post('/v3/files/share/:fileId', shareFile);
-// נתיב העלאה נוסף
+
 router.post('/upload', upload.single('file'), uploadFile);
+
 router.post('/plainUpload', upload.single('file'), postFile);
 
 export default router;

@@ -1,3 +1,4 @@
+// controllers/expense.controller.ts
 import { Request, Response } from "express";
 // ייבוא מחלקת השירות שמבצעת את הלוגיקה העסקית מול מסד הנתונים
 import { ExpenseService } from "../services/expense.services";

@@ -1,4 +1,4 @@
-import express, { NextFunction, Request, Response } from 'express';
+import express, { NextFunction, Request, Response, urlencoded } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
@@ -21,7 +21,7 @@ import roomRouter from './routes/room.route';
 import occupancyrouter from './routes/occupancyTrend.route';
 import routerMap from './routes/workspaceMap.route';
 import { setupSwagger } from './docs/swagger';
-import routerReport from './routes/Reports.route';
+// import routerReport from './routes/Reports.route';
 import vendorRouter from './routes/vendor.router';
 import documentTemplateRouter from './routes/document-template.route';
 import router from './routes';
@@ -49,7 +49,7 @@ const app = express();
 app.use(cookieParser());
 app.use(helmet());
 app.use(cors({
-  origin: process.env.CORS_ORIGIN || process.env.REACT_APP_API_URL_FE, 
+  origin: process.env.CORS_ORIGIN || process.env.REACT_APP_API_URL_FE,
   credentials: true,
 }));
 app.use(morgan('dev'));
@@ -72,15 +72,22 @@ app.use('/api/occupancy', occupancyrouter);
 app.use('/api/leads', routerLead);
 app.use('/api/contract', routerContract);
 app.use('/api/pricing', routerPricing);
+app.use('/api/map', routerMap);
 app.use('/api/emailTemplate', emailTemplateRouter);
 app.use('/api/google-calendar', syncRouter);
 app.use('/api/calendar-sync', calendarSyncRouter);
 app.use('/api/book', bookRouter);
 app.use('/api/vendor', vendorRouter);
+app.use('/api/auth', routerAuth);
+app.use('/api', router);
 app.use('/api/expenses', expenseRouter);
-app.use('/api/reports', routerReport);
+// app.use('/api/reports', routerReport);
 app.use('/api/interaction', interactionRouter);
 app.use('/api/payment', routerPayment);
+app.use(urlencoded({ extended: true }));
+// app.use('/api/customers', routerCustomer);
+app.use('/api/leads', routerLead);
+app.use('/api/contract', routerContract);
 app.use('/api/document', documentRouter);
 app.use('/api/invoices', invoiceRouter);
 app.use('/api/payments', paymentRoutes);

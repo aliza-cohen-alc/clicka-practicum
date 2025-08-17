@@ -15,6 +15,7 @@ import PaymentForm from './MainMenu/Billing/Components/invoice-generation-engine
 import { PaymentList } from './MainMenu/Billing/Components/paymentList';
 import { BookingCalendar } from './MainMenu/Workspace/Components/bookingCalendar';
 import { ManagementWorkspace } from './MainMenu/Workspace/Components/managementWorkspace';
+import { AssignmentForm } from './MainMenu/Workspace/Components/assignmentForm';
 import { UserTable } from './MainMenu/CoreAndIntegration/Components/User/ShowAllUsers';
 import { RoomReservations } from './MainMenu/Workspace/Components/RoomReservations';
 import { SendEmail } from './MainMenu/CoreAndIntegration/Components/SendEmail/SendEmail';
@@ -32,7 +33,6 @@ import { UpdateBooking } from './MainMenu/Workspace/Components/updateBooking';
 import { Report } from './MainMenu/Workspace/Components/report';
 import { AssigmentTable } from './MainMenu/Workspace/Components/assigenmentTable';
 import { UpdateAssigenment } from './MainMenu/Workspace/Components/updateAssigenment';
-import { AssignmentForm } from './MainMenu/Workspace/Components/assignmentForm';
 import DocumentUpload from './MainMenu/CoreAndIntegration/Components/DocumentUpload';
 import { RoomManager } from './MainMenu/Workspace/Components/RoomManager';
 // import { CreateExpenseModal } from './MainMenu/Billing/Components/expenseManagementSystem/expenseForm';
@@ -44,7 +44,7 @@ import {ShowDocumentTemplate} from './MainMenu/DocumentManagement/Components/Sho
 import AddDocumentTemplate from './MainMenu/DocumentManagement/Components/AddDocumentTemplate';
 import { ExpenseList } from './MainMenu/Billing/Components/expenseManagementSystem/expenseList';
 import { DocumentTemplatePreviewPage } from './MainMenu/DocumentManagement/Components/DocumentTempExport';
-
+import { CreateExpensePage } from './MainMenu/Billing/Components/expenseManagementSystem/CreateExpensePage';
 export const Routing = () => {
   const [vendors, setVendors] = useState<Vendor[]>([]);
   return (
@@ -65,11 +65,12 @@ export const Routing = () => {
         <Route path="leadAndCustomer/*" element={<LeadAndCustomerRouting />} />
         {/* <Route path="billing/*" element={<BillingRouting/>} /> */}
         {/* <Route path="expenses" element={<ExpenseList />} /> */}
-        <Route path="expenses" element={<ExpensesPage/>} />
+        {/* <Route path="expenses" element={<ExpensesPage/>} /> */}
         <Route path="/leadAndCustomer/leads/UploadLeadsFile" element={<ExcelUpload />} />
         <Route path="/leadAndCustomer/Customers/UploadCustomersFile" element={<ExcelCUpload />} />
-        {/* <Route path="expenses/expense-form" element={<CreateExpenseForm />} /> */}
-        {/* <Route path="expenses/expense-form/:id" element={<CreateExpenseForm />} /> */}
+        {/* <Route path="expense-form" element={<CreateExpenseForm />} /> */}
+        {/* <Route path="expense-form/:id" element={<CreateExpenseForm />} /> */}
+        <Route path="expense-form" element={<CreateExpensePage />} />
         <Route path="/workspaceMap" element={<WorkspaceMap />} />
         <Route path="assignmentForm" element={<AssignmentForm/>} />
         <Route path="assignmentTable" element={<AssigmentTable/>} />

@@ -329,14 +329,6 @@ const FileUploader: React.FC<FileUploaderProps> = ({ onFilesUploaded }) => {
                 transition: 'all 0.3s ease'
               }}
               disabled={files.length === 0}
-              // הוסף כאן:
-              onClick={() => {
-                files.forEach(fileItem => {
-                  if (fileItem.status === 'pending' || fileItem.status === 'error') {
-                    uploadFile(fileItem);
-                  }
-                });
-              }}
             >
               🚀 העלה ל-Google Drive ({files.length} קבצים)
 
