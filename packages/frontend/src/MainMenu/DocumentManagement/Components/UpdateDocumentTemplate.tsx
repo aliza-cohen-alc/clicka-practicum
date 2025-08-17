@@ -1,16 +1,16 @@
-import { z } from 'zod';
-import { Form } from '../../../Common/Components/BaseComponents/Form';
-import { InputField } from '../../../Common/Components/BaseComponents/Input';
-import { SelectField } from '../../../Common/Components/BaseComponents/Select';
-import { CheckboxField } from '../../../Common/Components/BaseComponents/CheckBox';
-import { Button } from '../../../Common/Components/BaseComponents/Button';
-import { showAlert } from '../../../Common/Components/BaseComponents/ShowAlert';
-import { DocumentTemplate, DocumentType } from 'shared-types';
-import { useDocumentTemplateStore } from '../../../Stores/DocumentManagement/DocumentTemplateStore';
-import { useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useParams, useNavigate } from 'react-router-dom';
+import {z} from 'zod';
+import {Form} from '../../../Common/Components/BaseComponents/Form';
+import {InputField} from '../../../Common/Components/BaseComponents/Input';
+import {SelectField} from '../../../Common/Components/BaseComponents/Select';
+import {CheckboxField} from '../../../Common/Components/BaseComponents/CheckBox';
+import {Button} from '../../../Common/Components/BaseComponents/Button';
+import {showAlert} from '../../../Common/Components/BaseComponents/ShowAlert';
+import {DocumentTemplate, DocumentType} from 'shared-types';
+import {useDocumentTemplateStore} from '../../../Stores/DocumentManagement/DocumentTemplateStore';
+import {useEffect, useState} from 'react';
+import {useForm} from 'react-hook-form';
+import {zodResolver} from '@hookform/resolvers/zod';
+import {useParams, useNavigate} from 'react-router-dom';
 
 // סכמת ולידציה לטופס עדכון תבנית מסמך
 const schema = z.object({
@@ -29,14 +29,12 @@ interface UpdateDocumentTemplateProps {
     onDocumentTemplateUpdated?: () => void;
 }
 
-export const UpdateDocumentTemplate = ({
-    documentTemplate,
-    onClose,
-    onDocumentTemplateUpdated
-}: UpdateDocumentTemplateProps) => {
-    const { id } = useParams<{ id: string }>();
+export const UpdateDocumentTemplate = (
+    { documentTemplate, onClose, onDocumentTemplateUpdated }: UpdateDocumentTemplateProps
+) => {
+    const {id} = useParams<{ id: string }>();
     const navigate = useNavigate();
-    
+
     const {
         updateDocumentTemplate,
         getDocumentTemplateById,
@@ -47,8 +45,8 @@ export const UpdateDocumentTemplate = ({
     const [textDirection, setTextDirection] = useState<'rtl' | 'ltr'>('rtl');
 
     // קביעת התבנית לעריכה - מה-props או מה-store
-    const [templateToEdit,setTemplateToEdit] = useState(useDocumentTemplateStore(state => state.currentDocumentTemplate) || documentTemplate);
-    
+    const [templateToEdit, setTemplateToEdit] = useState(useDocumentTemplateStore(state => state.currentDocumentTemplate) || documentTemplate);
+
     const methods = useForm<z.infer<typeof schema>>({
         resolver: zodResolver(schema),
         defaultValues: {
@@ -64,15 +62,15 @@ export const UpdateDocumentTemplate = ({
 
     // טעינת התבנית מהשרת אם יש ID ואין תבנית מה-props
     useEffect(() => {
-         if (id) {
-             const a= getDocumentTemplateById(id);
-             (async () => {
-               const template:any = await a;
-               console.log("Loaded template:", (template as any).data) ;
-            setTemplateToEdit((template as any).data);
-             })();
-             console.log("Loaded template:", templateToEdit);
-           }
+        if (id) {
+            const a = getDocumentTemplateById(id);
+            (async () => {
+                const template: any = await a;
+                console.log("Loaded template:", (template as any).data);
+                setTemplateToEdit((template as any).data);
+            })();
+            console.log("Loaded template:", templateToEdit);
+        }
     }, [id, documentTemplate, getDocumentTemplateById, templateToEdit]);
 
     // מילוי הטופס עם נתוני התבנית הקיימת
@@ -100,12 +98,12 @@ export const UpdateDocumentTemplate = ({
         const templateContent = methods.getValues("template");
         const variablePattern = /\{\{([^}]+)\}\}/g;
         const matches = templateContent.match(variablePattern);
-        
+
         if (matches) {
             const variables = matches
                 .map(match => match.replace(/[{}]/g, ''))
                 .filter((variable, index, self) => self.indexOf(variable) === index);
-            
+
             methods.setValue("variables", variables.join(', '));
             showAlert("", `נמצאו ${variables.length} משתנים והתווספו לרשימה`, "success");
         } else {
@@ -132,11 +130,11 @@ export const UpdateDocumentTemplate = ({
             };
             console.log("Updating template with data before send:", updatedTemplate);
             const result = await updateDocumentTemplate(templateToEdit.id, updatedTemplate);
-            
+
             if (result) {
                 showAlert("", "תבנית המסמך עודכנה בהצלחה", "success");
                 onDocumentTemplateUpdated?.();
-                
+
                 if (onClose) {
                     onClose();
                 } else {
@@ -164,17 +162,17 @@ export const UpdateDocumentTemplate = ({
 
     // 👈 עדכן את האפשרויות לערכים שקיימים באמת
     const typeOptions = [
-        { value: DocumentType.INVOICE, label: "חשבונית" },
-        { value: DocumentType.RECEIPT, label: "קבלה" },
-        { value: DocumentType.CREDIT_NOTE, label: "זיכוי" },
-        { value: DocumentType.STATEMENT, label: "דוח חשבון" },
-        { value: DocumentType.TAX_INVOICE, label: "חשבונית מס" }
+        {value: DocumentType.INVOICE, label: "חשבונית"},
+        {value: DocumentType.RECEIPT, label: "קבלה"},
+        {value: DocumentType.CREDIT_NOTE, label: "זיכוי"},
+        {value: DocumentType.STATEMENT, label: "דוח חשבון"},
+        {value: DocumentType.TAX_INVOICE, label: "חשבונית מס"}
     ];
 
     // אפשרויות בחירה לשפות - רק עברית ואנגלית
     const languageOptions = [
-        { value: "hebrew", label: "עברית" },
-        { value: "english", label: "אנגלית" }
+        {value: "hebrew", label: "עברית"},
+        {value: "english", label: "אנגלית"}
     ];
 
     // הצגת מסך טעינה בזמן טעינת התבנית
@@ -202,7 +200,7 @@ export const UpdateDocumentTemplate = ({
     }
 
     return (
-        <div className={`max-w-6xl mx-auto p-6`} style={{ direction: textDirection }}>
+        <div className={`max-w-6xl mx-auto p-6`} style={{direction: textDirection}}>
             <div className="flex justify-between items-center mb-6">
                 <div>
                     <h2 className="text-2xl font-bold">עריכת תבנית מסמך</h2>
@@ -276,7 +274,7 @@ export const UpdateDocumentTemplate = ({
                                     זהה אוטומטית
                                 </Button>
                             </div>
-                            
+
                             <InputField
                                 name="variables"
                                 label="משתנים (מופרדים בפסיקים)"
@@ -318,22 +316,23 @@ export const UpdateDocumentTemplate = ({
                         </div>
                     </div>
                     <div
-                        style={{width: '120px',height: '40px'}}
-                     >
-                    <Button
-                        type="submit"
-                        variant="primary"
-                        disabled={isSubmitting || loading}
+                        style={{width: '120px', height: '40px'}}
                     >
-                        {isSubmitting ? 'מעדכן...' : 'שמור שינויים'}
-                    </Button>
+                        <Button
+                            type="submit"
+                            variant="primary"
+                            disabled={isSubmitting || loading}
+                        >
+                            {isSubmitting ? 'מעדכן...' : 'שמור שינויים'}
+                        </Button>
                     </div>
                 </div>
                 <div className="mt-6 p-4 bg-gray-50 rounded-lg">
                     <h4 className="font-semibold text-gray-700 mb-2">מידע על התבנית הנוכחית:</h4>
                     <div className="text-sm text-gray-600 space-y-1">
                         <p><strong>נוצר:</strong> {new Date(templateToEdit.createdAt || '').toLocaleDateString()}</p>
-                        <p><strong>עדכון אחרון:</strong> {new Date(templateToEdit.updatedAt || '').toLocaleDateString()}</p>
+                        <p><strong>עדכון אחרון:</strong> {new Date(templateToEdit.updatedAt || '').toLocaleDateString()}
+                        </p>
                     </div>
                 </div>
                 {isSubmitting && (
@@ -342,16 +341,16 @@ export const UpdateDocumentTemplate = ({
                     </div>
                 )}
             </Form>
-            <div style={{width: '120px',height: '40px'}}>
-                    <Button
-                        type="button"
-                        variant="secondary"
-                        onClick={handleCancel}
-                        disabled={isSubmitting}
-                    >
-                        ביטול
-                    </Button>
-                    </div>
+            <div style={{width: '120px', height: '40px'}}>
+                <Button
+                    type="button"
+                    variant="secondary"
+                    onClick={handleCancel}
+                    disabled={isSubmitting}
+                >
+                    ביטול
+                </Button>
+            </div>
 
         </div>
     );

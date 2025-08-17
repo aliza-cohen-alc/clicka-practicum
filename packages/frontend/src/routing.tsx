@@ -27,7 +27,6 @@ import { InvoiceManagement } from './MainMenu/Billing/Components/invoice-generat
 import { Collection } from './MainMenu/Billing/Components/invoice-generation-engine/collection';
 import { RegisterUser } from './MainMenu/CoreAndIntegration/Components/Login/registerUser';
 import { VendorForm } from './MainMenu/Billing/Components/Vendor-management/VendorForm';
-import { ExpensesPage } from './MainMenu/Billing/Components/expenseManagementSystem/ExpensesPage';
 import { BookingTable } from './MainMenu/Workspace/Components/bookingTable';
 import { UpdateBooking } from './MainMenu/Workspace/Components/updateBooking';
 import { Report } from './MainMenu/Workspace/Components/report';

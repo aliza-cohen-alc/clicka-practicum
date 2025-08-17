@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import './App.css';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Routes, Route } from 'react-router-dom';
+import { Routes } from 'react-router-dom';
 import { Accesibility } from './Common/Components/BaseComponents/Accesibility';
 import MainLayout from './layout/MainLayout';
 import { useAuthStore } from './Stores/CoreAndIntegration/useAuthStore';

@@ -1,12 +1,12 @@
-import { Button } from "../../../../Common/Components/BaseComponents/Button";
+import {Button} from "../../../../Common/Components/BaseComponents/Button";
 import {
     Table,
     TableColumn,
 } from "../../../../Common/Components/BaseComponents/Table";
-import { Expense } from "shared-types";
-import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { ExpenseDetails } from "./expenseDetails";
+import {Expense} from "shared-types";
+import {useCallback, useEffect, useRef, useState} from "react";
+import {useNavigate} from "react-router-dom";
+import {ExpenseDetails} from "./expenseDetails";
 import axiosInstance from "../../../../Service/Axios"; // עדכן לפי נתיב הפרויקט
 
 interface ValuesToTable {
@@ -31,7 +31,7 @@ export const ExpenseList = () => {
     const [selectedCategory, setSelectedCategory] = useState<string>("");
     const [categories, setCategories] = useState<{ value: string; label: string }[]>([]);
 
-    const fetchExpenses = async () => {
+    const fetchExpenses = useCallback(async () => {
         try {
             const response = await axiosInstance.get("/expenses/by-page", {
                 params: {
@@ -52,30 +52,8 @@ export const ExpenseList = () => {
             setExpenses((prev) => [...prev, ...newExpenses]);
         } catch (error) {
             console.error("שגיאה בעת שליפת ההוצאות:", error);
-
         }
-    };
-
-    // useEffect(() => {
-    //     axiosInstance
-    //         .get("/expenses/categories")
-    //         .then((res) => {
-    //             setCategories(res.data); // מניח שמחזיר מערך של מחרוזות
-    //         })
-    //         .catch((err) => {
-    //             console.error("שגיאה בטעינת קטגוריות", err);
-    //         });
-    // }, []);
-    // useEffect(() => {
-    //     fetchExpenses();
-    //     // eslint-disable-next-line
-    // }, [page]);
-
-    //     if (!isSearching) {
-    //         fetchExpenses();
-    //     }
-    //     // eslint-disable-next-line react-hooks/exhaustive-deps
-    // }, [page, isSearching]);
+    }, [page, selectedCategory]);
 
     useEffect(() => {
         const fetchVendorsAndCategories = async () => {
@@ -145,7 +123,7 @@ export const ExpenseList = () => {
         } else {
             try {
                 const response = await axiosInstance.get("/expenses/filter", {
-                    params: { q: term, page: 1, limit: 50, excludePettyCash: true },
+                    params: {q: term, page: 1, limit: 50, excludePettyCash: true},
                 });
                 setExpenses(response.data);
             } catch (error) {
@@ -168,7 +146,7 @@ export const ExpenseList = () => {
 
             try {
                 const response = await axiosInstance.get("/expenses/filter", {
-                    params: { categoryId: selectedCategory },
+                    params: {categoryId: selectedCategory},
                 });
 
                 const filteredExpenses: Expense[] = response.data;
@@ -180,8 +158,7 @@ export const ExpenseList = () => {
         };
 
         loadByCategory();
-        // תלות ב־selectedCategory בלבד!
-    }, [selectedCategory]);
+    }, [selectedCategory, fetchExpenses]);
 
 
     const deleteCurrentExpense = async (id: string) => {
@@ -209,11 +186,11 @@ export const ExpenseList = () => {
     }));
 
     const Columns: TableColumn<ValuesToTable>[] = [
-        { header: "ספק", accessor: "vendor_name" },
-        { header: "קטגוריה", accessor: "category" },
-        { header: "סכום", accessor: "amount" },
-        { header: "סטטוס", accessor: "status" },
-        { header: "תאריך", accessor: "date" },
+        {header: "ספק", accessor: "vendor_name"},
+        {header: "קטגוריה", accessor: "category"},
+        {header: "סכום", accessor: "amount"},
+        {header: "סטטוס", accessor: "status"},
+        {header: "תאריך", accessor: "date"},
         {
             header: "פרטים",
             accessor: "id",
@@ -231,21 +208,21 @@ export const ExpenseList = () => {
     ];
 
     return (
-        <div style={{ direction: "rtl", padding: "20px" }}>
+        <div style={{direction: "rtl", padding: "20px"}}>
             <h2 className="text-3xl font-bold text-center text-blue-600 my-4">הוצאות</h2>
             <Button variant="primary" size="sm" onClick={() => navigate("expense-form")}>
                 הוספת הוצאה חדשה
             </Button>
-            <br />
-            <br />
+            <br/>
+            <br/>
             <input
                 type="text"
                 placeholder="חפש לפי ספק, תיאור או קטגוריה"
                 value={searchTerm}
                 onChange={(e) => handleSearch(e.target.value)}
-                style={{ padding: "8px", width: "250px", marginBottom: "16px" }}
+                style={{padding: "8px", width: "250px", marginBottom: "16px"}}
             />
-            <div style={{ marginBottom: "16px" }}>
+            <div style={{marginBottom: "16px"}}>
                 <label htmlFor="category-select">סינון לפי קטגוריה:</label>{" "}
                 <select
                     id="category-select"
@@ -272,9 +249,9 @@ export const ExpenseList = () => {
                 renderActions={() => null}
             />
             {selectedId && (
-                <ExpenseDetails id={selectedId} onClose={() => setSelectedId(null)} />
+                <ExpenseDetails id={selectedId} onClose={() => setSelectedId(null)}/>
             )}
-            <div ref={loaderRef} style={{ height: "1px" }} />
+            <div ref={loaderRef} style={{height: "1px"}}/>
         </div>
     );
 };
