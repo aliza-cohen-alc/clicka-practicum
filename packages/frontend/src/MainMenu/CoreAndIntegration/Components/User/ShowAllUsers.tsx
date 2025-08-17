@@ -24,13 +24,20 @@ export const UserTable = () => {
     getAllUsers();
   }, [getAllUsers]);
 
+  // טיפול בשגיאות - מציג אלרט ונשאר בטבלה
+  useEffect(() => {
+    if (error) {
+      showAlert("שגיאה", error, "error");
+    }
+  }, [error]);
+
   const handleUpdate = (user: User) => {
     setSelectedUser(user);
     setShowUpdateUser(true);
   };
 
   const handleDelete = async (user: User) => {
-    if (window.confirm(`Are you sure you want to delete ${user.firstName} ${user.lastName}?`)) {
+    if (window.confirm(`${user.firstName} ${user.lastName}האם אתה בטוח שברצונך למחוק את המשתמש?`)) {
       try {
         await removeUser(user.id as string);
         showAlert("", "המשתמש נמחק בהצלחה", "success");
@@ -52,17 +59,17 @@ export const UserTable = () => {
   };
 
   const handleUserUpdated = () => {
-    getAllUsers(); // רענון הרשימה
+    getAllUsers(); 
     handleCloseModals();
   };
 
   const userColumns: TableColumn<User>[] = [
-    { header: "First Name", accessor: "firstName" },
-    { header: "Last Name", accessor: "lastName" },
-    { header: "Email", accessor: "email" },
-    { header: "Role", accessor: "role" },
+    { header: "שם פרטי", accessor: "firstName" },
+    { header: "שם משפחה", accessor: "lastName" },
+    { header: "אמייל", accessor: "email" },
+    { header: "תפקיד", accessor: "role" },
     {
-      header: "Active",
+      header: "פעילות",
       accessor: "active",
       render: (value: boolean) => (
         <span className={`px-3 py-1 rounded-full text-xs font-medium ${value
@@ -83,17 +90,9 @@ export const UserTable = () => {
     );
   }
 
-  if (error) {
-    return (
-      <div className="p-6">
-        <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
-          Error: {error}
-        </div>
-      </div>
-    );
-  }
+  // הסרנו את ה-error return כדי שהטבלה תמיד תוצג
 
-  // אם מציגים טופס הוספה או עדכון
+  // If you are displaying an add or update form
   if (showAddUser) {
     return (
       <AddUser
@@ -115,24 +114,28 @@ export const UserTable = () => {
 
   return (
     <div className="p-6">
-      {/* כותרת וכפתור הוספה */}
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl font-bold">Users Management</h2>
+      {/* כפתורים */}
+      <div className="flex justify-end gap-3 mb-4">
         <Button
           variant="primary"
           onClick={handleAddUser}
-          className="flex items-center gap-2"
+          className="bg-cyan-600 hover:bg-cyan-700 text-white px-2 py-1 rounded-lg flex items-center gap-1 whitespace-nowrap transition-colors duration-200 shadow-md text-sm"
         >
-          <span>+</span>
-          Add New User
+          <span className="text-lg">+</span>
+          הוסף משתמש חדש
         </Button> 
         <Button
-        variant="primary"
-        onClick={() => window.location.href = '/registerUser'}
-        className="flex items-center gap-2"
-      >
-        <span>הרשם עם סיסמה</span>
-      </Button>
+          variant="primary"
+          onClick={() => window.location.href = '/registerUser'}
+          className="bg-cyan-600 hover:bg-cyan-700 text-white px-2 py-1 rounded-lg whitespace-nowrap transition-colors duration-200 shadow-md text-sm"
+        >
+          הרשם עם סיסמה
+        </Button>
+      </div>
+      
+      {/* כותרת */}
+      <div className="mb-6">
+        <h2 className="text-2xl font-bold">ניהול משתמשים</h2>
       </div>
       {/* קישור להרשמה עם סיסמה */}
      
@@ -140,9 +143,9 @@ export const UserTable = () => {
       {/* סטטיסטיקות */}
       <div className="mb-4 p-4 bg-gray-50 rounded-lg">
         <div className="text-sm text-gray-600">
-          Total Users: <span className="font-semibold">{users.length}</span>
+          סה"כ משתמשים: <span className="font-semibold">{users.length}</span>
           {" | "}
-          Active Users: <span className="font-semibold">
+          משתמשים פעילים: <span className="font-semibold">
             {users.filter(user => user.active).length}
           </span>
         </div>

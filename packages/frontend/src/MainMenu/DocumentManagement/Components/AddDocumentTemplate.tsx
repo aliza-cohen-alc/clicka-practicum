@@ -1,7 +1,7 @@
 // import React, { useState } from 'react';
 // import { useNavigate } from 'react-router-dom';
 // import { useDocumentTemplateStore } from '../../../Stores/DocumentManagement/DocumentTemplateStore';
-// import { FaSave, FaArrowLeft, FaPlus, FaMinus, FaEye } from 'react-icons/fa';
+
 
 // interface FormData {
 //   customer_id: string;

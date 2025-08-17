@@ -89,7 +89,7 @@ export const ShowDocumentTemplate: React.FC = () => {
       console.log("Loaded template:", currentDocumentTemplate);
       
     }
-  }, [id, getDocumentTemplateById]);
+  }, [id, getDocumentTemplateById,setCurrentDocumentTemplate,currentDocumentTemplate]);
 
   /**
    * ניווט לעמוד עריכת התבנית

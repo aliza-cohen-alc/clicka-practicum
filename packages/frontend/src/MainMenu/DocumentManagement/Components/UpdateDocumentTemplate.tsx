@@ -73,7 +73,7 @@ export const UpdateDocumentTemplate = ({
              })();
              console.log("Loaded template:", templateToEdit);
            }
-    }, [id, documentTemplate, getDocumentTemplateById,templateToEdit]);
+    }, [id, documentTemplate, getDocumentTemplateById, templateToEdit]);
 
     // מילוי הטופס עם נתוני התבנית הקיימת
     useEffect(() => {
@@ -93,7 +93,7 @@ export const UpdateDocumentTemplate = ({
     useEffect(() => {
         const currentLanguage = methods.watch("language");
         setTextDirection(currentLanguage === 'hebrew' ? 'rtl' : 'ltr');
-    }, [methods.watch("language")]);
+    }, [methods]);
 
     // זיהוי אוטומטי של משתנים בתוכן התבנית והוספתם לשדה המשתנים
     const detectVariables = () => {

@@ -11,6 +11,18 @@ export interface Menu {
   items: MenuItem[];
 }
 export const menus: Menu[] = [
+  // {
+  //   key: 'dashboard',
+  //   title: 'לוח בקרה',
+  //   icon: <Home size={18} style={{ marginLeft: 8 }} />,
+  //   items: [
+  //     { label: 'סקירה כללית', path: '/dashboard' },
+  //     { label: 'חוזים קרובים', path: '/dashboard/contracts' },
+  //     { label: 'תשלומים אחרונים', path: '/dashboard/payments' },
+  //     { label: 'מפת חללים', path: '/workspaceMap' },
+  //     { label: 'לגרף מקורות', path: '/leadAndCustomer/leads/LeadSourcesPieChart' },
+  //   ]
+  // },
   {
     key: 'customers',
     title: 'לקוחות',
@@ -20,6 +32,7 @@ export const menus: Menu[] = [
       { label: 'לקוחות', path: '/leadAndCustomer/customers' },
       { label: 'חוזים', path: '/leadAndCustomer/contracts' },
       { label: 'לגרף מקורות', path: '/leadAndCustomer/leads/LeadSourcesPieChart' },
+      // { label: 'היסטוריית לקוח', path: '/customerHistory' }
     ]
   },
   {
@@ -27,7 +40,7 @@ export const menus: Menu[] = [
     title: 'חללים',
     icon: <Map size={18} style={{ marginLeft: 8 }} />,
     items: [
-      {label: 'ניהול חדרים', path: '/rooms' },
+      {label: 'חדרים', path: '/rooms' },
       { label: 'מפה', path: '/workspaceMap' },
       { label: 'הקצאות', path: '/assignmentTable' },
       { label: 'ישיבות', path: '/bookingCalendar' },
@@ -56,7 +69,7 @@ export const menus: Menu[] = [
     items: [
       { label: 'דוח תפוסה', path: '/occupancyReports' },
       { label: 'דוח כספי', path: 'billing/financeReports' },
-      { label: 'פעילות לקוחות', path: '/customerReports' }
+      // { label: 'פעילות לקוחות', path: '/customerReports' }
     ]
   },
   {
@@ -66,8 +79,10 @@ export const menus: Menu[] = [
     items: [
       { label: 'משתמשים', path: '/users' },
       { label: 'פעולות משתמשים', path: '/UserActions' },
-      { label: 'הרשאות', path: '/permissions' },
-      { label: 'הגדרות', path: '/settings' },
+      // { label: 'הרשאות', path: '/permissions' },
+      // { label: 'הגדרות', path: '/settings' },
+      // { label: 'אינטגרציות', path: '/integrations' },
+      { label: 'העלאת מסמכים', path: '/documentUpload' }
     ]
   },
   {
@@ -78,12 +93,17 @@ export const menus: Menu[] = [
       { label: 'תבניות מייל', path: '/emailTemplate' },
       { label: 'תבניות מסמכים', path: '/document-templates' },
       { label: 'שליחת מיילים', path: '/sendEmails' },
+      // { label: 'התראות', path: '/notifications' }
     ]
   },
+  // {
+  //   key: 'support',
+  //   title: 'תמיכה',
+  //   icon: <HelpCircle size={18} style={{ marginLeft: 8 }} />,
+  //   items: [
+  //     { label: 'שאלות נפוצות', path: '/faq' },
+  //     { label: 'מדריכים', path: '/help' },
+  //     { label: 'צור קשר', path: '/contactSupport' }
+  //   ]
+  // }
 ];
-
-
-
-
-
-

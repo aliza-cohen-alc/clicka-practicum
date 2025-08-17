@@ -38,22 +38,27 @@ import calendarSyncRouter from './routes/googleCalendarBookingIntegration.route'
 
 import { globalAuditMiddleware } from './middlewares/globalAudit.middleware';
 import billingRouter from './routes/Billing.route';
+import auditLogRouter from './routes/auditLog.route';
 // import { file } from 'googleapis/build/src/apis/file';
 
 dotenv.config();
 
 const app = express();
-setupSwagger(app);
+// setupSwagger(app);
 
 app.use(cookieParser());
 app.use(helmet());
 app.use(cors({
-  origin: process.env.CORS_ORIGIN || process.env.REACT_APP_API_URL_FE, // Adjust as needed
-  credentials: true, // Allow cookies to be sent with requests
+  origin: process.env.CORS_ORIGIN || process.env.REACT_APP_API_URL_FE, 
+  credentials: true,
 }));
 app.use(morgan('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use('/api/translate', translationRouter);
+app.use('/api/drive', driveRoutes);
+app.use('/api/auth', routerAuth);
+app.use('/api/audit-logs', auditLogRouter);
 app.use(globalAuditMiddleware);
 app.use('/api/billing', billingRouter);
 app.use('/api/customers', routerCustomer);
@@ -68,11 +73,10 @@ app.use('/api/leads', routerLead);
 app.use('/api/contract', routerContract);
 app.use('/api/pricing', routerPricing);
 app.use('/api/emailTemplate', emailTemplateRouter);
-app.use('api/google-calendar', syncRouter);
+app.use('/api/google-calendar', syncRouter);
 app.use('/api/calendar-sync', calendarSyncRouter);
 app.use('/api/book', bookRouter);
 app.use('/api/vendor', vendorRouter);
-app.use('/api/auth', routerAuth);
 app.use('/api/expenses', expenseRouter);
 app.use('/api/reports', routerReport);
 app.use('/api/interaction', interactionRouter);
@@ -80,8 +84,6 @@ app.use('/api/payment', routerPayment);
 app.use('/api/document', documentRouter);
 app.use('/api/invoices', invoiceRouter);
 app.use('/api/payments', paymentRoutes);
-app.use('/api/drive', driveRoutes);
-app.use('/api/translate', translationRouter);
 app.use('/api/documents/document_template', documentTemplateRouter);
 
 app.use('/api', router);

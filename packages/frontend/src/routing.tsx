@@ -44,7 +44,6 @@ import {ShowDocumentTemplate} from './MainMenu/DocumentManagement/Components/Sho
 import AddDocumentTemplate from './MainMenu/DocumentManagement/Components/AddDocumentTemplate';
 import { ExpenseList } from './MainMenu/Billing/Components/expenseManagementSystem/expenseList';
 import { DocumentTemplatePreviewPage } from './MainMenu/DocumentManagement/Components/DocumentTempExport';
-import { BillingRouting } from './MainMenu/Billing/Components/BillingRouting';
 
 export const Routing = () => {
   const [vendors, setVendors] = useState<Vendor[]>([]);
@@ -65,7 +64,6 @@ export const Routing = () => {
         <Route path="leadAndCustomer" element={<LeadAndCustomer />} />
         <Route path="leadAndCustomer/*" element={<LeadAndCustomerRouting />} />
         {/* <Route path="billing/*" element={<BillingRouting/>} /> */}
-        <Route path="billing/*" element={<BillingRouting />} />
         {/* <Route path="expenses" element={<ExpenseList />} /> */}
         <Route path="expenses" element={<ExpensesPage/>} />
         <Route path="/leadAndCustomer/leads/UploadLeadsFile" element={<ExcelUpload />} />

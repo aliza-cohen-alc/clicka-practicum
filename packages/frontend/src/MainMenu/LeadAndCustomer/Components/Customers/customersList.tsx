@@ -160,18 +160,18 @@ export const CustomersList = () => {
         >
           ➕ הוספת לקוח חדש
         </Button>
-        <div className="flex items-center gap-4 mb-4">
-          <Button
-            onClick={() =>
-              navigate("/leadAndCustomer/Customers/UploadCustomersFile")
-            }
-            variant="primary"
-            size="sm"
-          >
-            יבוא לקוחות מקובץ אקסל
-          </Button>
+        <Button
+          onClick={() =>
+            navigate("/leadAndCustomer/Customers/UploadCustomersFile")
+          }
+          variant="primary"
+          size="sm"
+        >
+          יבוא לקוחות מקובץ אקסל
+        </Button>
+        <div className="flex items-center">
+          <ExportToExcel data={customers} fileName="לקוחות" />
         </div>
-        <ExportToExcel data={customers} fileName="לקוחות" />
       </div>
 
       <br />
